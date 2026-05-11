@@ -37,8 +37,12 @@ test.describe('Leegun landing page', () => {
   test('product tabs switch content', async ({ page }) => {
     await page.goto('/#products');
     await page.getByRole('button', { name: /수직형/ }).click();
-    await expect(page.getByText('HB-104V')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'HB-104V', exact: true })
+    ).toBeVisible();
     await page.getByRole('button', { name: /중량물용/ }).click();
-    await expect(page.getByText('HB-10420K')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'HB-10420K', exact: true })
+    ).toBeVisible();
   });
 });
