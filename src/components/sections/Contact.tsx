@@ -3,18 +3,12 @@ import { ContactForm } from '@/components/ui/ContactForm';
 
 export function Contact() {
   return (
-    <section id="contact" className="contact-section section section-alt">
+    <section id="contact" className="contact-section section">
       <div className="container">
         <SectionHeader
-          tag="Contact Us"
-          title="지금 바로 문의하세요"
-          description={
-            <>
-              맞춤형 상담과 무료 견적을 제공해 드립니다.
-              <br />
-              아래 양식을 작성하시면 빠르게 연락드리겠습니다.
-            </>
-          }
+          tag="05 / Contact"
+          title={<>현장 사양과 함께<br />문의 주세요.</>}
+          description="포장하려는 제품과 형태, 처리 수량을 알려주시면 가장 적합한 모델과 옵션 구성을 회신드립니다. 영업일 기준 1일 이내 답변."
         />
         <div className="contact-layout">
           <ContactForm />
@@ -24,40 +18,36 @@ export function Contact() {
               <p className="info-subtitle">Leegun System Co., Ltd.</p>
               <ul className="info-list">
                 <li>
-                  <i className="fas fa-phone" />
                   <div>
-                    <strong>대표 전화</strong>
+                    <strong>Tel.</strong>
                     <a href="tel:0325849904">(032) 584-9904</a>
                   </div>
                 </li>
                 <li>
-                  <i className="fas fa-globe" />
                   <div>
-                    <strong>공식 홈페이지</strong>
+                    <strong>Web.</strong>
                     <a href="http://www.leegun.com" target="_blank" rel="noopener">
                       www.leegun.com
                     </a>
                   </div>
                 </li>
                 <li>
-                  <i className="fas fa-clock" />
                   <div>
-                    <strong>운영 시간</strong>
+                    <strong>Hours.</strong>
                     <span>평일 09:00 – 18:00</span>
                   </div>
                 </li>
               </ul>
               <div className="info-cta">
-                <a href="tel:0325849904" className="btn btn-phone">
-                  <i className="fas fa-phone-alt" /> 전화 상담
+                <a href="tel:0325849904" className="btn btn-phone btn-arrow">
+                  전화 상담
                 </a>
               </div>
             </div>
             <div className="info-card catalog-card">
-              <i className="fas fa-file-pdf catalog-icon" />
               <h4>제품 카탈로그</h4>
-              <p>상세 스펙 및 모든 모델 정보가 담긴 공식 카탈로그를 요청하세요.</p>
-              <a href="#contact-form" className="btn btn-outline btn-sm">
+              <p>전 모델 사양·옵션·치수 도면이 정리된 공식 카탈로그를 요청하실 수 있습니다.</p>
+              <a href="#contact-form" className="btn btn-light-outline btn-sm btn-arrow">
                 카탈로그 요청
               </a>
             </div>

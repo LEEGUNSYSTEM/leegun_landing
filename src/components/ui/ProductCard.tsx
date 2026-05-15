@@ -2,10 +2,11 @@ import type { ProductItem } from '@/data/products';
 
 interface Props {
   product: ProductItem;
+  index?: number;
   featured?: boolean;
 }
 
-export function ProductCard({ product, featured }: Props) {
+export function ProductCard({ product, index, featured }: Props) {
   const classes = [
     'product-card',
     featured && 'featured',
@@ -17,18 +18,18 @@ export function ProductCard({ product, featured }: Props) {
   return (
     <article className={classes}>
       {product.badge && <div className="product-badge">{product.badge}</div>}
-      <div className={`product-icon ${product.isOption ? 'option-icon' : ''}`}>
-        <i className={`fas ${product.icon}`} />
-      </div>
+      {index != null && (
+        <div className="product-index">
+          {String(index).padStart(2, '0')} / {product.isOption ? 'Option' : 'Model'}
+        </div>
+      )}
       <div className="product-info">
         <h3 className="product-name">{product.code}</h3>
         <p className="product-type">{product.type}</p>
         <p className="product-desc">{product.description}</p>
         <ul className="product-features">
           {product.features.map((f) => (
-            <li key={f}>
-              <i className="fas fa-check" /> {f}
-            </li>
+            <li key={f}>{f}</li>
           ))}
         </ul>
       </div>

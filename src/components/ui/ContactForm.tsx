@@ -43,7 +43,6 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div id="form-success" className="form-success" role="status" aria-live="polite">
-        <i className="fas fa-check-circle" />
         <p>
           문의가 성공적으로 접수되었습니다.
           <br />
@@ -147,16 +146,8 @@ export function ContactForm() {
         <span className="field-error" role="alert">{errors.privacy?.message}</span>
       </div>
 
-      <button type="submit" className="btn btn-primary btn-submit" disabled={submitting}>
-        {submitting ? (
-          <>
-            <i className="fas fa-spinner fa-spin" /> 접수 중...
-          </>
-        ) : (
-          <>
-            <i className="fas fa-paper-plane" /> 문의 접수하기
-          </>
-        )}
+      <button type="submit" className="btn btn-submit btn-arrow" disabled={submitting}>
+        {submitting ? '접수 중…' : '문의 접수하기'}
       </button>
 
       {submitError && (

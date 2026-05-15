@@ -32,10 +32,9 @@ export function Header() {
     <header id="header" className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="container header-inner">
         <a href="#" className="logo" aria-label="이건시스템 홈">
-          <span className="logo-mark">L</span>
+          <span className="logo-mark">LEEGUN</span>
           <span className="logo-text">
-            <strong>이건시스템</strong>
-            <small>Leegun System Co., Ltd.</small>
+            <strong>Band Sealer Mfg.</strong>
           </span>
         </a>
 

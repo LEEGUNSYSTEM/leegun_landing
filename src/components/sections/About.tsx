@@ -2,24 +2,20 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 
 const CARDS = [
   {
-    icon: 'fa-industry',
-    title: '전문 제조 기술',
-    desc: '밴드씰러 분야의 오랜 기술 축적으로 내구성과 정밀도를 동시에 갖춘 제품을 제공합니다.',
+    title: '직접 제조',
+    desc: '설계부터 조립, 시운전까지 자사 공장에서 처리합니다. 부품 호환성과 사후 부속 공급이 안정적입니다.',
   },
   {
-    icon: 'fa-cogs',
-    title: '맞춤형 솔루션',
-    desc: '다양한 모델과 옵션 장치를 통해 고객사의 포장 환경에 최적화된 솔루션을 제안합니다.',
+    title: '맞춤 설계',
+    desc: '컨베이어 높이·각도, 실링 방식, 인쇄·탈기 옵션까지 — 현장 라인 조건에 맞춰 사양을 조정합니다.',
   },
   {
-    icon: 'fa-shield-alt',
     title: '품질 보증',
-    desc: '히터 내구성 보증, SUS304 재질 적용 등 검증된 품질 기준으로 장기적인 신뢰를 제공합니다.',
+    desc: 'SUS304 스테인리스 본체와 히터 유닛 내구성으로 장기 운용 시 부품 교체와 다운타임을 줄입니다.',
   },
   {
-    icon: 'fa-headset',
-    title: '사후 기술 지원',
-    desc: '구매 후에도 체계적인 유지보수 지원으로 장비의 최적 운용 상태를 유지해 드립니다.',
+    title: '사후 지원',
+    desc: '납품 이후에도 정기 점검과 부품 교체, 기술 상담을 직접 대응합니다. 일회성 거래가 아닙니다.',
   },
 ];
 
@@ -28,20 +24,21 @@ export function About() {
     <section id="about" className="about-section section">
       <div className="container">
         <SectionHeader
-          tag="About Us"
-          title={<>포장 기술의 혁신,<br />이건시스템이 함께합니다</>}
+          tag="01 / About"
+          title={<>제조사가 직접<br />책임지는 포장 라인</>}
           description={
             <>
-              이건시스템(Leegun System Co., Ltd.)은 고성능 밴드씰러 전문 제조기업으로,
-              식품·화학·일반 제조업 등 다양한 산업 분야의 포장 공정을 혁신하고 있습니다.
+              이건시스템(Leegun System Co., Ltd.)은 밴드씰러를 자체 설계·제조하는
+              포장 기계 전문 기업입니다. 식품·화학·농축산·의약 등 위생과 정밀이
+              요구되는 산업 현장에서 사용되고 있습니다.
             </>
           }
         />
         <div className="about-grid">
-          {CARDS.map((c) => (
+          {CARDS.map((c, i) => (
             <article key={c.title} className="about-card">
-              <div className="about-icon">
-                <i className={`fas ${c.icon}`} />
+              <div className="about-index">
+                {String(i + 1).padStart(2, '0')}
               </div>
               <h3>{c.title}</h3>
               <p>{c.desc}</p>
