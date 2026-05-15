@@ -43,3 +43,7 @@ next-env.d.ts
 
 /playwright-report
 /test-results
+
+# Claude Code / oh-my-claudecode tooling (machine-local)
+.claude/
+.omc/
