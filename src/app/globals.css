@@ -1857,9 +1857,29 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* === PageHero === */
 .page-hero {
-  padding: 120px 0 56px;
+  padding: 120px 0 72px;
   background: var(--canvas);
   border-bottom: 1px solid var(--hairline);
+}
+.page-hero__layout--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 80px);
+  align-items: center;
+}
+.page-hero__text { min-width: 0; }
+.page-hero__visual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.page-hero__visual .product-image {
+  width: 100%;
+  max-width: 480px;
+}
+@media (max-width: 860px) {
+  .page-hero__layout--split { grid-template-columns: 1fr; }
+  .page-hero__visual { order: -1; max-width: 360px; margin: 0 auto; }
 }
 .page-hero__eyebrow {
   font-family: 'Manrope', sans-serif;

@@ -1,5 +1,6 @@
 import { PageHero } from '@/components/sections/PageHero';
 import { InlineCTA } from '@/components/ui/InlineCTA';
+import { ProductImage } from '@/components/ui/ProductImage';
 import { COMPANY_PILLARS, TRUST_STATS } from '@/data/about';
 
 export const metadata = {
@@ -14,6 +15,7 @@ export default function CompanyPage() {
         eyebrow="About · Company"
         title={<>제조사가 직접<br />책임지는 포장 라인</>}
         description="이건시스템(Leegun System Co., Ltd.)은 밴드씰러를 자체 설계·제조하는 포장 기계 전문 기업입니다. 식품·화학·농축산·의약 등 위생과 정밀이 요구되는 산업 현장에서 사용되고 있습니다."
+        visual={<ProductImage code="HB-104P" width={480} height={360} />}
       />
 
       <section className="container section">
