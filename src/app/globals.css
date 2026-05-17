@@ -1751,3 +1751,39 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .main-nav { display: none; }
   .mobile-menu-btn { display: flex; }
 }
+
+/* === ProductImage === */
+.product-image { margin: 0; }
+.product-image img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.product-image__caption {
+  font-size: 0.78rem;
+  color: var(--graphite);
+  margin-top: 8px;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+}
+.product-image--placeholder .product-image__placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--cloud) 0 16px,
+    var(--paper) 16px 32px
+  );
+  border: 1px dashed var(--steel);
+  border-radius: 4px;
+  color: var(--graphite);
+  gap: 6px;
+}
+.product-image__placeholder-code {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary-deep);
+  letter-spacing: 0.05em;
+}
+.product-image__placeholder-note {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
