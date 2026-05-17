@@ -2074,3 +2074,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 .contact-section--page { padding: 56px 0 96px; }
 
+/* === Projects placeholder === */
+.projects-placeholder { padding: 64px 0; }
+.projects-placeholder__card {
+  background: var(--cloud);
+  border: 1px dashed var(--steel);
+  border-radius: 4px;
+  padding: 48px 32px;
+  text-align: center;
+  color: var(--graphite);
+  font-size: 1.04rem;
+}
+
