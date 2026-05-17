@@ -1047,7 +1047,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-weight: 700;
   letter-spacing: var(--track-button);
   color: var(--primary);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-sm);
 }
 .app-icon { display: none; }
 
@@ -1819,19 +1819,19 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .spec-table thead th {
   background: var(--ink-deep); color: var(--on-ink);
-  text-align: left; padding: 10px 12px;
+  text-align: left; padding: 12px;
   font-weight: 600; font-size: 0.78rem;
   letter-spacing: 0.02em;
 }
 .spec-table tbody th {
-  text-align: left; padding: 10px 12px;
+  text-align: left; padding: 12px;
   background: var(--cloud);
   font-weight: 600;
   border-bottom: 1px solid var(--line-2);
   white-space: nowrap;
 }
 .spec-table tbody td {
-  padding: 10px 12px;
+  padding: 12px;
   border-bottom: 1px solid var(--line-2);
   white-space: nowrap;
 }
