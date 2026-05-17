@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export function Footer() {
   return (
@@ -22,12 +23,12 @@ export function Footer() {
           </div>
 
           <nav className="footer-nav" aria-label="푸터 메뉴">
-            <a href="#about">기업 소개</a>
-            <a href="#products">제품 안내</a>
-            <a href="#features">핵심 기술</a>
-            <a href="#applications">적용 분야</a>
-            <a href="#contact">문의하기</a>
-            <a href="/privacy">개인정보 처리방침</a>
+            <Link href="/about/company">기업 소개</Link>
+            <Link href="/products/horizontal">제품 안내</Link>
+            <Link href="/features">핵심 기술</Link>
+            <Link href="/applications">적용 분야</Link>
+            <Link href="/contact">견적 문의</Link>
+            <Link href="/privacy">개인정보 처리방침</Link>
           </nav>
         </div>
 
