@@ -25,7 +25,7 @@ export const TRUST_STATS = [
 ] as const;
 
 export const LOCATION = {
-  address: '주소는 후속 업데이트 예정',
+  address: '인천 동구 방축로37번길 45',
   addressEn: '',
   transit: '',
   parking: '',
