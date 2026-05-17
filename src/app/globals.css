@@ -515,6 +515,27 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .mobile-overlay.show { display: block; }
 
+/* === MobileNav nested === */
+.mobile-nav-group {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+  background: transparent; border: 0;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.mobile-nav-chev { font-size: 1.25em; line-height: 1; }
+.mobile-nav-sublist {
+  list-style: none; margin: 0; padding: 4px 0 12px 16px;
+  border-left: 2px solid var(--accent-soft);
+}
+.mobile-nav-sublink {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.94rem;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.mobile-nav-sublink:hover { color: var(--primary); }
+
 /* ============================================================
    HERO — dark ink slab, HP chevron pair on edges, conveyor at base
    ============================================================ */

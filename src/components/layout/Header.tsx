@@ -1,28 +1,32 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { MobileNav } from './MobileNav';
+import { NavDropdown, type DropdownItem } from './NavDropdown';
 
-const NAV_ITEMS = [
-  { href: '#about', label: '기업 소개' },
-  { href: '#products', label: '제품 안내' },
-  { href: '#features', label: '핵심 기술' },
-  { href: '#applications', label: '적용 분야' },
+const ABOUT_ITEMS: DropdownItem[] = [
+  { href: '/about/company', label: '회사 소개' },
+  { href: '/about/projects', label: '주요 실적' },
+  { href: '/about/location', label: '오시는 길' },
+];
+
+const PRODUCT_ITEMS: DropdownItem[] = [
+  { href: '/products/horizontal', label: '밴드실러 (수평형)' },
+  { href: '/products/vertical', label: '밴드실러 (수직형)' },
+  { href: '/products/heavy', label: '밴드실러 (중포장형)' },
+  { href: '/products/vacuum', label: '진공 포장' },
+  { href: '/products/etc', label: '기타' },
 ];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>('');
+  const pathname = usePathname() || '/';
 
   useEffect(() => {
     function onScroll() {
       setScrolled(window.scrollY > 20);
-      const sections = document.querySelectorAll<HTMLElement>('section[id]');
-      let current = '';
-      sections.forEach((s) => {
-        if (window.scrollY >= s.offsetTop - 100) current = s.id;
-      });
-      setActiveId(current);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -32,7 +36,7 @@ export function Header() {
   return (
     <header id="header" className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="container header-inner">
-        <a href="#" className="logo" aria-label="이건시스템 홈">
+        <Link href="/" className="logo" aria-label="이건시스템 홈">
           <Image
             src="/leegunLogo.png"
             alt="LEEGUN SYSTEM"
@@ -41,29 +45,50 @@ export function Header() {
             priority
             className="logo-image"
           />
-        </a>
+        </Link>
 
         <nav id="main-nav" className="main-nav" aria-label="주 메뉴">
           <ul className="nav-list">
-            {NAV_ITEMS.map((it) => (
-              <li key={it.href}>
-                <a
-                  href={it.href}
-                  className={`nav-link${activeId === it.href.slice(1) ? ' active-nav' : ''}`}
-                >
-                  {it.label}
-                </a>
-              </li>
-            ))}
+            <NavDropdown
+              label="기업 소개"
+              href="/about/company"
+              items={ABOUT_ITEMS}
+              activePathname={pathname}
+            />
+            <NavDropdown
+              label="제품 안내"
+              href="/products/horizontal"
+              items={PRODUCT_ITEMS}
+              activePathname={pathname}
+            />
             <li>
-              <a href="#contact" className="nav-link nav-cta">
+              <Link
+                href="/features"
+                className={`nav-link${pathname === '/features' ? ' active-nav' : ''}`}
+              >
+                핵심 기술
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/applications"
+                className={`nav-link${pathname === '/applications' ? ' active-nav' : ''}`}
+              >
+                적용 분야
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="nav-link nav-cta">
                 견적 문의
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>
 
-        <MobileNav navItems={NAV_ITEMS} />
+        <MobileNav
+          aboutItems={ABOUT_ITEMS}
+          productItems={PRODUCT_ITEMS}
+        />
       </div>
     </header>
   );
