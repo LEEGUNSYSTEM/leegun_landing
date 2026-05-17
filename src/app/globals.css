@@ -1195,7 +1195,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 .trust-section .container {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(32px, 6vw, 80px);
   align-items: end;
 }

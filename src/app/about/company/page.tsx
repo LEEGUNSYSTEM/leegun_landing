@@ -33,7 +33,7 @@ export default function CompanyPage() {
           <div className="trust-intro">
             <div className="trust-eyebrow">— By the Numbers</div>
             <h2 className="trust-heading">
-              현장에서 검증된 수치로<br />말합니다.
+              현장에서 검증된<br />수치로 말합니다.
             </h2>
           </div>
           <div className="trust-grid">
