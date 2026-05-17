@@ -1,17 +1,17 @@
 'use client';
 import { useEffect, useState } from 'react';
-
-interface NavItem {
-  href: string;
-  label: string;
-}
+import Link from 'next/link';
+import type { DropdownItem } from './NavDropdown';
 
 interface Props {
-  navItems: NavItem[];
+  aboutItems: DropdownItem[];
+  productItems: DropdownItem[];
 }
 
-export function MobileNav({ navItems }: Props) {
+export function MobileNav({ aboutItems, productItems }: Props) {
   const [open, setOpen] = useState(false);
+  const [aboutExpanded, setAboutExpanded] = useState(false);
+  const [productExpanded, setProductExpanded] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -27,6 +27,12 @@ export function MobileNav({ navItems }: Props) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+
+  function closeAll() {
+    setOpen(false);
+    setAboutExpanded(false);
+    setProductExpanded(false);
+  }
 
   return (
     <>
@@ -48,25 +54,64 @@ export function MobileNav({ navItems }: Props) {
         aria-label="모바일 메뉴"
       >
         <ul className="mobile-nav-list">
-          {navItems.map((it) => (
-            <li key={it.href}>
-              <a
-                href={it.href}
-                className="mobile-nav-link"
-                onClick={() => setOpen(false)}
-              >
-                {it.label}
-              </a>
-            </li>
-          ))}
           <li>
-            <a
-              href="#contact"
-              className="mobile-nav-link mobile-cta"
-              onClick={() => setOpen(false)}
+            <button
+              type="button"
+              className={`mobile-nav-link mobile-nav-group${aboutExpanded ? ' expanded' : ''}`}
+              aria-expanded={aboutExpanded}
+              onClick={() => setAboutExpanded((v) => !v)}
             >
+              기업 소개
+              <span className="mobile-nav-chev" aria-hidden="true">{aboutExpanded ? '−' : '+'}</span>
+            </button>
+            {aboutExpanded && (
+              <ul className="mobile-nav-sublist">
+                {aboutItems.map((it) => (
+                  <li key={it.href}>
+                    <Link href={it.href} className="mobile-nav-sublink" onClick={closeAll}>
+                      {it.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+          <li>
+            <button
+              type="button"
+              className={`mobile-nav-link mobile-nav-group${productExpanded ? ' expanded' : ''}`}
+              aria-expanded={productExpanded}
+              onClick={() => setProductExpanded((v) => !v)}
+            >
+              제품 안내
+              <span className="mobile-nav-chev" aria-hidden="true">{productExpanded ? '−' : '+'}</span>
+            </button>
+            {productExpanded && (
+              <ul className="mobile-nav-sublist">
+                {productItems.map((it) => (
+                  <li key={it.href}>
+                    <Link href={it.href} className="mobile-nav-sublink" onClick={closeAll}>
+                      {it.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+          <li>
+            <Link href="/features" className="mobile-nav-link" onClick={closeAll}>
+              핵심 기술
+            </Link>
+          </li>
+          <li>
+            <Link href="/applications" className="mobile-nav-link" onClick={closeAll}>
+              적용 분야
+            </Link>
+          </li>
+          <li>
+            <Link href="/contact" className="mobile-nav-link mobile-cta" onClick={closeAll}>
               견적 문의
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>
@@ -74,7 +119,7 @@ export function MobileNav({ navItems }: Props) {
       <div
         id="mobile-overlay"
         className={`mobile-overlay${open ? ' show' : ''}`}
-        onClick={() => setOpen(false)}
+        onClick={closeAll}
       />
     </>
   );

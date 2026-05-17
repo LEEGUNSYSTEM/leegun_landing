@@ -1,120 +1,334 @@
-export type ProductCategory = 'horizontal' | 'vertical' | 'heavy';
+export type ProductCategory =
+  | 'horizontal'
+  | 'vertical'
+  | 'heavy'
+  | 'vacuum'
+  | 'etc';
 
-export interface ProductItem {
+export interface ProductOption {
   code: string;
-  type: string;
+  label: string;
   description: string;
-  features: string[];
-  icon: string;
-  badge?: string;
-  isOption?: boolean;
 }
 
-export const PRODUCT_TABS: { id: ProductCategory; label: string; icon: string }[] = [
-  { id: 'horizontal', label: '수평형 (Horizontal)', icon: 'fa-arrows-alt-h' },
-  { id: 'vertical', label: '수직형 (Vertical)', icon: 'fa-arrows-alt-v' },
-  { id: 'heavy', label: '중량물용', icon: 'fa-weight-hanging' },
-];
+export interface SpecTable {
+  columns: { key: string; label: string }[];
+  rows: { model: string; values: Record<string, string> }[];
+  footnote?: string;
+}
 
-export const PRODUCTS: Record<ProductCategory, ProductItem[]> = {
-  horizontal: [
+export interface ProductModel {
+  code: string;
+  name: string;
+  category: ProductCategory;
+  representativeImageCode: string;
+  imageCaption?: string;
+  features: string[];
+  applications?: string[];
+}
+
+export interface CategoryContent {
+  category: ProductCategory;
+  slug: string;
+  navLabel: string;
+  pageTitle: string;
+  eyebrow: string;
+  intro: string;
+  models: ProductModel[];
+  options: ProductOption[];
+  specs?: SpecTable;
+  globalNote?: string[];
+}
+
+// 카테고리별 콘텐츠 ---------------------------------------------------------
+
+const horizontal: CategoryContent = {
+  category: 'horizontal',
+  slug: 'horizontal',
+  navLabel: '밴드실러 (수평형)',
+  pageTitle: '수평형 밴드실러 — HB 시리즈',
+  eyebrow: '01 / Horizontal Band Sealer',
+  intro: '거셋백·레토르트 파우치·일반 필름백까지. 다양한 열가소성 필름을 안정적으로 실링하는 표준 수평형 밴드실러 라인업입니다.',
+  models: [
     {
       code: 'HB-104',
-      type: '수평형 표준 모델',
-      description:
-        '범용 열가소성 필름 실링에 최적화된 표준형 밴드씰러입니다. 안정적인 접착 강도와 우수한 내구성을 자랑합니다.',
+      name: '수평형 표준 모델',
+      category: 'horizontal',
+      representativeImageCode: 'HB-104P',
+      imageCaption: 'HB-104P 적용 이미지',
       features: [
-        '모든 열가소성 필름 실링 가능',
-        '컨베이어 높이·각도 조절',
+        '다양한 필름에 안정적인 실링',
+        '높이·각도·컨베이어 조절 가능',
         '거셋백·레토르트 파우치 대응',
+        '압착 롤러로 안정적인 접착 성능 제공',
+        '내구성을 높인 히터 적용',
+        '자동계량기(AW, SY) 연동 가능',
       ],
-      icon: 'fa-compress-alt',
-      badge: '베스트셀러',
     },
     {
-      code: 'HB-102P',
-      type: '수평형 탈기 모델',
-      description:
-        '탈기 장치(Air Extractor)가 내장되어 포장 내부 공기를 제거, 포장 부피를 최소화합니다.',
-      features: ['내장형 탈기 장치(Air Extractor)', '포장 부피 최소화', '물류비 절감 효과'],
-      icon: 'fa-wind',
-    },
-    {
-      code: 'HB-104D',
-      type: '수평형 더블 실링',
-      description:
-        '더블 실링 방식으로 더욱 강력하고 신뢰성 높은 밀봉을 제공합니다. 내용물 보호가 중요한 포장에 적합합니다.',
-      features: ['더블 실링으로 강화된 밀봉력', '내용물 보호 극대화', '분진 환경에서도 완벽 실링'],
-      icon: 'fa-layer-group',
-    },
-    {
-      code: 'HB-104P',
-      type: '수평형 프린터 내장',
-      description:
-        'Lot No.(제조일자 등) 인쇄 기능이 내장되어 있어 별도 인쇄 장비 없이 날짜 및 코드 마킹이 가능합니다.',
-      features: ['Lot No. 인쇄 기능 내장', '제조일자·코드 마킹 가능', '별도 장비 불필요'],
-      icon: 'fa-tag',
+      code: 'HB-102',
+      name: '탈기모터 장착 모델',
+      category: 'horizontal',
+      representativeImageCode: 'HB-102P',
+      imageCaption: 'HB-102P 적용 이미지',
+      features: [
+        '다양한 필름에 안정적인 실링',
+        '높이·각도·컨베이어 조절 가능',
+        '거셋백·레토르트 파우치 대응',
+        '압착 롤러로 안정적인 접착 성능 제공',
+        '내구성을 높인 히터 적용',
+        '봉투 내부 공기 제거 기능으로 파손 방지',
+        '자동계량기(AW, SY) 연동 가능',
+      ],
     },
   ],
-  vertical: [
+  options: [
+    { code: 'P', label: '날인기', description: 'Lot No. 인쇄 기능 내장' },
+    { code: 'D', label: '더블실바', description: '접착력 강화 (히터 4 EA)' },
+    { code: 'M', label: '최대 접착속도', description: '0~18m/min, 컨베이어 길이 2,500mm, 실링폭 3mm' },
+  ],
+  specs: {
+    columns: [
+      { key: 'model', label: '기종명 (Model)' },
+      { key: 'speed', label: '접착속도 (Seal speed)' },
+      { key: 'heater', label: '접착히타 (Seal Heater)' },
+      { key: 'power', label: '소요전력 (Power)' },
+      { key: 'conveyor', label: '컨베이어벨트 (Conveyor Belt)' },
+      { key: 'printer', label: '날인기 (Printer)' },
+      { key: 'printerHeater', label: '날인기히타 (Printer Heater)' },
+      { key: 'dimension', label: '외형치수 (Dimension)' },
+    ],
+    rows: [
+      { model: 'HB-104',   values: { speed: '0~11m/min', heater: '400W X 2ea', power: '850W',  conveyor: 'W200 X L1200', printer: 'X', printerHeater: 'X',          dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-104P',  values: { speed: '0~11m/min', heater: '400W X 2ea', power: '1030W', conveyor: 'W200 X L1200', printer: 'O', printerHeater: '80W X 2ea', dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-102',   values: { speed: '0~11m/min', heater: '400W X 2ea', power: '1370W', conveyor: 'W200 X L1200', printer: 'X', printerHeater: 'X',          dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-102P',  values: { speed: '0~11m/min', heater: '400W X 2ea', power: '1530W', conveyor: 'W200 X L1200', printer: 'O', printerHeater: '80W X 2ea', dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-104D',  values: { speed: '0~11m/min', heater: '400W X 4ea', power: '1670W', conveyor: 'W200 X L1200', printer: 'X', printerHeater: 'X',          dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-104DP', values: { speed: '0~11m/min', heater: '400W X 4ea', power: '1830W', conveyor: 'W200 X L1200', printer: 'O', printerHeater: '80W X 2ea', dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-102D',  values: { speed: '0~11m/min', heater: '400W X 4ea', power: '2170W', conveyor: 'W200 X L1200', printer: 'X', printerHeater: 'X',          dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-102DP', values: { speed: '0~11m/min', heater: '400W X 4ea', power: '2330W', conveyor: 'W200 X L1200', printer: 'O', printerHeater: '80W X 2ea', dimension: 'W547 X L1200 X H1140' } },
+      { model: 'HB-104M',  values: { speed: '0~18m/min', heater: '400W X 2ea', power: '920W',  conveyor: 'W200 X L2500', printer: 'X', printerHeater: 'X',          dimension: 'W547 X L2500 X H1140' } },
+    ],
+    footnote: '접착선 넓이(Seal Width): 표준 10mm (선택: 3, 6, 15mm) / 온도조절(Heat control): 0~300°C / 냉각방식(Cooling): 강제공냉식',
+  },
+};
+
+const vertical: CategoryContent = {
+  category: 'vertical',
+  slug: 'vertical',
+  navLabel: '밴드실러 (수직형)',
+  pageTitle: '수직형 밴드실러 — HB-V 시리즈',
+  eyebrow: '02 / Vertical Band Sealer',
+  intro: '액체·분체처럼 쏟아지기 쉬운 내용물 포장에 최적화된 수직형 밴드실러. 스탠드업 파우치 포장과 최대 5kg 중량 포장에 효과적입니다.',
+  models: [
     {
       code: 'HB-104V',
-      type: '수직형 표준 모델',
-      description:
-        '최신 수직형 디자인으로 조작이 간편합니다. 스탠드업 파우치 및 최대 5kg 중량물 포장에 적합합니다.',
-      features: ['스탠드업 파우치 최적화', '본체·컨베이어 독립 높이 조절', '최대 5kg 포장 대응'],
-      icon: 'fa-arrow-up',
-      badge: '추천',
+      name: '수직형 표준 모델',
+      category: 'vertical',
+      representativeImageCode: 'HB-104VP',
+      imageCaption: 'HB-104VP 적용 이미지',
+      features: [
+        '액체·분체처럼 쏟아지기 쉬운 내용물 포장에 적합',
+        '스탠드 파우치 포장에 효과적',
+        '본체와 컨베이어를 각각 독립적으로 높이 조절 가능',
+        '최대 5kg 포장 가능',
+      ],
     },
+  ],
+  options: [
+    { code: 'P', label: '날인기', description: 'Lot No. 인쇄 기능 내장' },
+    { code: 'D', label: '더블실바', description: '접착력 강화 (히터 4 EA)' },
+    { code: 'STAND-260', label: '스탠드 높이 연장', description: '260mm 연장' },
+    { code: 'STAND-520', label: '스탠드 높이 연장', description: '520mm 연장' },
+  ],
+  specs: {
+    columns: [
+      { key: 'model', label: '기종명' },
+      { key: 'speed', label: '접착속도' },
+      { key: 'heater', label: '접착히타' },
+      { key: 'power', label: '소요전력' },
+      { key: 'cooling', label: '냉각방식' },
+      { key: 'conveyor', label: '컨베이어벨트' },
+      { key: 'printer', label: '날인기' },
+      { key: 'printerHeater', label: '날인기히타' },
+      { key: 'dimension', label: '외형치수' },
+    ],
+    rows: [
+      { model: 'HB-104V',   values: { speed: '0~10m/min', heater: '400W X 2ea', power: '920W',  cooling: '강제공냉식', conveyor: 'W200 X L1630', printer: 'X', printerHeater: 'X',          dimension: 'W630 X L1630 X H1300' } },
+      { model: 'HB-104VP',  values: { speed: '0~10m/min', heater: '400W X 2ea', power: '1080W', cooling: '강제공냉식', conveyor: 'W200 X L1630', printer: 'O', printerHeater: '80W X 2ea', dimension: 'W630 X L1630 X H1300' } },
+      { model: 'HB-104DV',  values: { speed: '0~10m/min', heater: '400W X 4ea', power: '1720W', cooling: '강제공냉식', conveyor: 'W200 X L1630', printer: 'X', printerHeater: 'X',          dimension: 'W630 X L1630 X H1300' } },
+      { model: 'HB-104DVP', values: { speed: '0~10m/min', heater: '400W X 4ea', power: '1880W', cooling: '강제공냉식', conveyor: 'W200 X L1630', printer: 'O', printerHeater: '80W X 2ea', dimension: 'W630 X L1630 X H1300' } },
+    ],
+    footnote: '접착선 넓이: 표준 10mm (선택: 3, 6, 15mm) / 온도조절: 0~300°C / 냉각방식: 강제공냉식',
+  },
+};
+
+const heavy: CategoryContent = {
+  category: 'heavy',
+  slug: 'heavy',
+  navLabel: '밴드실러 (중포장형)',
+  pageTitle: '중포장형 밴드실러 — HB 시리즈',
+  eyebrow: '03 / Heavy-Duty Band Sealer',
+  intro: '10kg~대용량 중량물 포장에 특화. SUS304 적용으로 가혹한 작업 환경에서도 안정적이며 비료·곡물·화학제품·광물 포장에 적합합니다.',
+  models: [
     {
-      code: 'HB-104VP',
-      type: '수직형 프린터 내장',
-      description:
-        '수직형 모델에 Lot No. 인쇄 기능이 추가된 모델입니다. 스탠드업 파우치에 날짜·코드 인쇄가 동시에 가능합니다.',
-      features: ['수직 + 인쇄 복합 기능', '스탠드업 파우치 대응', '효율적인 공정 통합'],
-      icon: 'fa-print',
+      code: 'HB-104-20K',
+      name: 'HB-3620A 경제형 모델',
+      category: 'heavy',
+      representativeImageCode: 'HB-104-20K',
+      features: [
+        'HB-3620A의 경제형 모델',
+        '컨베이어 독립 구동 방식',
+        '별도 장치 추가 시 속도 조절 가능',
+        '10kg 내 제품 포장에 적합',
+      ],
     },
     {
       code: 'HB-3620A',
-      type: '수직형 중량물 5kg',
-      description:
-        '최대 5kg 포장에 특화된 수직형 모델. 쌀, 사료 등 과립·분말 제품의 스탠드업 파우치 포장에 최적입니다.',
-      features: ['최대 5kg 중량 포장', '쌀·사료·분말 포장 최적', '견고한 구조 설계'],
-      icon: 'fa-boxes',
+      name: '중포장 표준 모델',
+      category: 'heavy',
+      representativeImageCode: 'HB-3620A',
+      features: [
+        '실바 간격과 압력 조절이 가능해 높은 접착 강도 구현',
+        '방진형 컨트롤 박스 적용',
+        '주요 부품 SUS304 적용으로 가혹한 작업 환경에서도 안정적',
+        '실링밴드와 히터 교체가 용이해 유지보수 편리',
+        'PID 방식 온도 제어로 정확한 접착 온도 유지',
+        '히터 단선 경보장치와 계수기 기본 적용',
+      ],
+      applications: ['비료', '화학제품', '광물제품', '곡물류(쌀, 콩 등)'],
     },
   ],
-  heavy: [
-    {
-      code: 'HB-10420K',
-      type: '수평형 20kg 중량물',
-      description:
-        '최대 20kg까지 처리 가능한 대용량 중량물 전용 밴드씰러. SUS304 스테인리스 재질로 부식에 강하고 위생적입니다.',
-      features: [
-        '최대 20kg 처리 가능',
-        'SUS304 스테인리스 재질',
-        'Heavy Duty 컨베이어',
-        '부식 방지·위생 우수',
-      ],
-      icon: 'fa-weight',
-      badge: '대용량',
-    },
-    {
-      code: '자동 계량기 AW-590',
-      type: '옵션 장치 / 연동 가능',
-      description:
-        '밴드씰러와 연동하여 자동 계량 + 실링을 동시에 처리. 생산성과 정확도를 극대화합니다.',
-      features: ['계량·실링 자동화', '생산 효율 극대화', 'HB 시리즈 전 모델 연동'],
-      icon: 'fa-balance-scale',
-      isOption: true,
-    },
-    {
-      code: '자동 계량기 SY-1P',
-      type: '옵션 장치 / 연동 가능',
-      description:
-        '소형 자동 계량 장치로 밴드씰러와 함께 사용 시 소분 포장 라인의 완전 자동화를 실현합니다.',
-      features: ['소분 포장 자동화', '컴팩트 설계', '다양한 모델 호환'],
-      icon: 'fa-compress-arrows-alt',
-      isOption: true,
-    },
+  options: [
+    { code: 'P', label: '날인기', description: 'Lot No. 인쇄 기능 내장 (HB-104-20K, HB-3620A)' },
+    { code: 'CONV-3.5M', label: '컨베이어 길이', description: '3.5M (표준)' },
+    { code: 'CONV-5M', label: '컨베이어 길이', description: '5M (선택)' },
+  ],
+  specs: {
+    columns: [
+      { key: 'model', label: '기종명' },
+      { key: 'speed', label: '접착속도' },
+      { key: 'heater', label: '접착히타' },
+      { key: 'power', label: '소요전력' },
+      { key: 'cooling', label: '냉각방식' },
+      { key: 'conveyor', label: '컨베이어벨트' },
+      { key: 'dimension', label: '외형치수' },
+    ],
+    rows: [
+      { model: 'HB-104-20K', values: { speed: '0~10m/min', heater: '400W X 4ea', power: '2055W', cooling: '강제공냉식', conveyor: 'W200 X L3500', dimension: 'W630 X L3500 X H1560' } },
+      { model: 'HB-3620A',   values: { speed: '0~18m/min', heater: '400W X 8ea', power: '3.7kW', cooling: '수냉식',     conveyor: '—',             dimension: 'W920 X L1990 X H1850' } },
+    ],
+    footnote: '접착선 넓이: 표준 10mm (선택: 3, 6, 15mm) / 온도조절: 0~300°C / HB-3620A 냉각방식: 수냉식',
+  },
+  globalNote: [
+    'SUS 304 적용 가능 (HB-3620 시리즈 제외)',
+    '압착롤러: 민무늬 / 방사형 / 일자형 중 선택',
   ],
 };
+
+const vacuum: CategoryContent = {
+  category: 'vacuum',
+  slug: 'vacuum',
+  navLabel: '진공 포장',
+  pageTitle: '진공 포장기 — M 시리즈',
+  eyebrow: '04 / Vacuum Packaging',
+  intro: '복식 챔버 구조로 높은 작업 효율을 제공합니다. SUS304 적용으로 내구성과 위생성을 강화했으며 액체·유동성 제품 포장에도 효과적입니다.',
+  models: [
+    {
+      code: 'M-22',
+      name: '플랫형 투입부 챔버',
+      category: 'vacuum',
+      representativeImageCode: 'M-22',
+      features: [
+        '플랫형 투입부 구조로 다양한 제품에 안정적 대응',
+        '복식 챔버 구조로 높은 작업 효율',
+        'SUS304 적용으로 내구성·위생성 강화',
+        '방수형 Flat Key 패널로 세척 용이',
+        '자동 제어 방식으로 누구나 쉽게 사용 가능',
+      ],
+    },
+    {
+      code: 'M-33',
+      name: '라운드형 투입부 챔버',
+      category: 'vacuum',
+      representativeImageCode: 'M-33',
+      features: [
+        '라운드형 투입부 구조로 큰 부피·유동성 제품·액체류 포장에 적합',
+        '복식 챔버 구조로 높은 작업 효율',
+        'SUS304 적용으로 내구성·위생성 강화',
+        '방수형 Flat Key 패널로 세척 용이',
+        '자동 제어 방식으로 누구나 쉽게 사용 가능',
+      ],
+    },
+    {
+      code: 'M-430',
+      name: '벨트식 진공포장기',
+      category: 'vacuum',
+      representativeImageCode: 'M-430',
+      features: [
+        '상부 진공챔버·프레임·스탠드 등 주요 부위 SUS304 제작',
+        '가혹한 작업 환경에서도 안정적인 내구성',
+        '벨트 컨베이어 각도 0~26° 조절 가능',
+        '액체·유동성 제품 포장에 효과적',
+      ],
+    },
+  ],
+  options: [
+    { code: 'PUMP-100', label: '펌프 용량 100', description: '기본 사양' },
+    { code: 'PUMP-200', label: '펌프 용량 200', description: '작업 속도 향상형 — 1분당 200리터 공기 흡입' },
+  ],
+  specs: {
+    columns: [
+      { key: 'model', label: '기종명' },
+      { key: 'cycle', label: '능력 (Cycle/min)' },
+      { key: 'chamber', label: '챔버규격 (W X L X D mm)' },
+      { key: 'sealImprint', label: '접착선 (W X L mm)' },
+      { key: 'sealDistance', label: '접착선 간격 (mm)' },
+      { key: 'power', label: '소요전력' },
+      { key: 'pump', label: '진공펌프' },
+      { key: 'dimension', label: '외형치수' },
+    ],
+    rows: [
+      { model: 'M-22',  values: { cycle: '2~3', chamber: '750 X 680 X 110',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: '—' } },
+      { model: 'M-33',  values: { cycle: '2~3', chamber: '750 X 680 X 180',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: '—' } },
+      { model: 'M-430', values: { cycle: '3~4', chamber: '430 X 1100 X 80',  sealImprint: '10 X 1100',       sealDistance: '—',   power: '3PH, 220/380V, 7kW',   pump: '100~200m³/h', dimension: 'W1750 X D1550 X H1200' } },
+    ],
+    footnote: 'M-22 / M-33 외형치수는 추후 보강 예정',
+  },
+};
+
+const etc: CategoryContent = {
+  category: 'etc',
+  slug: 'etc',
+  navLabel: '기타',
+  pageTitle: '컨베이어 및 부속 장비',
+  eyebrow: '05 / Etc',
+  intro: '포장 라인 구성에 맞춰 선택 가능한 컨베이어와 부속 장비입니다.',
+  models: [
+    {
+      code: 'CONVEYOR',
+      name: '컨베이어',
+      category: 'etc',
+      representativeImageCode: 'CONVEYOR',
+      features: [
+        '포장 라인 구성에 맞춰 선택 가능',
+        '길이 선택: 3.5M (표준) / 5M (선택)',
+      ],
+    },
+  ],
+  options: [
+    { code: 'SPEED-CTRL', label: '속도 조절', description: '컨베이어 속도 가변 옵션' },
+  ],
+};
+
+// 공개 API ------------------------------------------------------------------
+
+export const CATEGORIES: CategoryContent[] = [horizontal, vertical, heavy, vacuum, etc];
+
+export function getCategoryBySlug(slug: string): CategoryContent | undefined {
+  return CATEGORIES.find((c) => c.slug === slug);
+}
+
+export function getAllModels(): ProductModel[] {
+  return CATEGORIES.flatMap((c) => c.models);
+}

@@ -4,7 +4,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { inquirySchema, type InquiryInput } from '@/lib/inquiry-schema';
 
-export function ContactForm() {
+interface Props {
+  defaultModel?: string;
+}
+
+export function ContactForm({ defaultModel }: Props = {}) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -15,6 +19,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<InquiryInput>({
     resolver: zodResolver(inquirySchema),
+    defaultValues: defaultModel ? { productInterest: defaultModel } : undefined,
   });
 
   async function onSubmit(data: InquiryInput) {
@@ -43,7 +48,6 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div id="form-success" className="form-success" role="status" aria-live="polite">
-        <i className="fas fa-check-circle" />
         <p>
           문의가 성공적으로 접수되었습니다.
           <br />
@@ -147,16 +151,8 @@ export function ContactForm() {
         <span className="field-error" role="alert">{errors.privacy?.message}</span>
       </div>
 
-      <button type="submit" className="btn btn-primary btn-submit" disabled={submitting}>
-        {submitting ? (
-          <>
-            <i className="fas fa-spinner fa-spin" /> 접수 중...
-          </>
-        ) : (
-          <>
-            <i className="fas fa-paper-plane" /> 문의 접수하기
-          </>
-        )}
+      <button type="submit" className="btn btn-submit btn-arrow" disabled={submitting}>
+        {submitting ? '접수 중…' : '문의 접수하기'}
       </button>
 
       {submitError && (
