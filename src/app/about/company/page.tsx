@@ -1,5 +1,4 @@
 import { PageHero } from '@/components/sections/PageHero';
-import { InlineCTA } from '@/components/ui/InlineCTA';
 import { ProductImage } from '@/components/ui/ProductImage';
 import { COMPANY_PILLARS, TRUST_STATS } from '@/data/about';
 
@@ -49,12 +48,6 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      <section className="container section">
-        <InlineCTA
-          title="포장 라인 컨설팅이 필요하신가요?"
-          description="현장 사양에 맞는 라인업과 옵션 구성을 회신드립니다."
-        />
-      </section>
     </>
   );
 }
