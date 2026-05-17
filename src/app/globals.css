@@ -1877,3 +1877,37 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (max-width: 720px) {
   .inline-cta { flex-direction: column; align-items: flex-start; }
 }
+
+/* === MobileStickyCTA === */
+.mobile-sticky-cta {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--hairline);
+  z-index: 90;
+  height: 56px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+}
+.mobile-sticky-cta__phone,
+.mobile-sticky-cta__quote {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.mobile-sticky-cta__phone {
+  color: var(--ink);
+  border-right: 1px solid var(--hairline);
+}
+.mobile-sticky-cta__quote {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.mobile-sticky-cta__quote:hover { background: var(--primary-deep); color: var(--on-primary); }
+
+@media (max-width: 860px) {
+  .mobile-sticky-cta { display: flex; }
+  body { padding-bottom: 56px; }
+}
