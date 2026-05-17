@@ -251,7 +251,8 @@ const vacuum: CategoryContent = {
       code: 'M-33',
       name: '라운드형 투입부 챔버',
       category: 'vacuum',
-      representativeImageCode: 'M-33',
+      representativeImageCode: 'M-22',
+      imageCaption: 'M-22 적용 이미지 (M-33 동일 챔버 구조)',
       features: [
         '라운드형 투입부 구조로 큰 부피·유동성 제품·액체류 포장에 적합',
         '복식 챔버 구조로 높은 작업 효율',
