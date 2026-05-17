@@ -2072,3 +2072,5 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   color: var(--primary);
 }
 
+.contact-section--page { padding: 56px 0 96px; }
+
