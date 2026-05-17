@@ -7,10 +7,10 @@
 /* === Tokens === */
 :root {
   /* --- Brand / Accent --- */
-  --primary:        #024ad8;   /* HP Electric Blue */
-  --primary-bright: #296ef9;
-  --primary-deep:   #0e3191;
-  --primary-soft:   #c9e0fc;
+  --primary:        #16306A;   /* Leegun Deep Navy (logo) */
+  --primary-bright: #27478A;
+  --primary-deep:   #0F2459;
+  --primary-soft:   #cdd5e6;
   --on-primary:     #ffffff;
 
   /* --- Surface --- */
@@ -49,7 +49,7 @@
   --night-2:        var(--ink-soft);
   --accent:         var(--primary);
   --accent-ink:     var(--primary-deep);
-  --accent-soft:    rgba(2, 74, 216, 0.08);
+  --accent-soft:    rgba(22, 48, 106, 0.08);
   --paper-2:        var(--cloud);
 
   /* --- Typography --- */
