@@ -1,48 +1,29 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Leegun landing page', () => {
-  test('renders all main sections', async ({ page }) => {
+test.describe('landing page', () => {
+  test('shows hero and contact only', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('완벽하게 밀봉');
-    await expect(page.locator('#about')).toBeVisible();
-    await expect(page.locator('#products')).toBeVisible();
-    await expect(page.locator('#features')).toBeVisible();
-    await expect(page.locator('#applications')).toBeVisible();
-    await expect(page.locator('#contact')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /완벽하게 밀봉/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /현장 사양과 함께/ })).toBeVisible();
   });
 
-  test('form submission shows validation errors then success', async ({ page }) => {
-    await page.route('**/api/inquiry', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ ok: true }),
-      });
-    });
-
-    await page.goto('/#contact');
-    await page.locator('button[type="submit"]').click();
-    await expect(page.locator('.field-error').first()).not.toBeEmpty();
-
-    await page.locator('#company').fill('디파트');
-    await page.locator('#contactName').fill('김민규');
-    await page.locator('#email').fill('test@example.com');
-    await page.locator('#message').fill('수평형 표준 모델 견적 문의드립니다.');
-    await page.locator('#privacy').check();
-    await page.locator('button[type="submit"]').click();
-
-    await expect(page.locator('#form-success')).toBeVisible({ timeout: 10_000 });
+  test('nav has 5 top-level tabs', async ({ page }) => {
+    await page.goto('/');
+    const nav = page.locator('#main-nav');
+    await expect(nav.getByRole('link', { name: '기업 소개' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: '제품 안내' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: '핵심 기술' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: '적용 분야' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: '견적 문의' })).toBeVisible();
   });
 
-  test('product tabs switch content', async ({ page }) => {
-    await page.goto('/#products');
-    await page.getByRole('button', { name: /수직형/ }).click();
-    await expect(
-      page.getByRole('heading', { name: 'HB-104V', exact: true })
-    ).toBeVisible();
-    await page.getByRole('button', { name: /중량물용/ }).click();
-    await expect(
-      page.getByRole('heading', { name: 'HB-10420K', exact: true })
-    ).toBeVisible();
+  test('hero CTAs link to products and contact', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: '제품 라인업' }).click();
+    await expect(page).toHaveURL(/\/products\/horizontal$/);
+
+    await page.goto('/');
+    await page.locator('.hero-actions').getByRole('link', { name: '견적 문의' }).click();
+    await expect(page).toHaveURL(/\/contact$/);
   });
 });
