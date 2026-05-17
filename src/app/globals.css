@@ -1962,3 +1962,19 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   background: var(--accent-soft);
   color: var(--primary);
 }
+
+/* === Hero split layout === */
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.hero-visual { display: flex; justify-content: center; }
+.hero-visual .product-image { width: 100%; max-width: 520px; }
+@media (max-width: 860px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; max-width: 380px; margin: 0 auto; }
+}
+.hero-stats { display: none !important; }
+
