@@ -9,7 +9,7 @@ interface Props {
   height?: number;
 }
 
-const EXTENSIONS = ['png', 'jpeg', 'jpg'] as const;
+const EXTENSIONS = ['webp', 'png', 'jpeg', 'jpg'] as const;
 
 export function ProductImage({ code, caption, width = 480, height = 320 }: Props) {
   const [extIndex, setExtIndex] = useState(0);
