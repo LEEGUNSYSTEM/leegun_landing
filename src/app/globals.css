@@ -2074,3 +2074,59 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 .contact-section--page { padding: 56px 0 96px; }
 
+/* === Projects placeholder === */
+.projects-placeholder { padding: 64px 0; }
+.projects-placeholder__card {
+  background: var(--cloud);
+  border: 1px dashed var(--steel);
+  border-radius: 4px;
+  padding: 48px 32px;
+  text-align: center;
+  color: var(--graphite);
+  font-size: 1.04rem;
+}
+
+/* === Location === */
+.location-section { padding: 56px 0 96px; }
+.location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px;
+  align-items: start;
+}
+.location-info__heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--ink); margin: 0 0 4px;
+}
+.location-info__sub {
+  color: var(--graphite); font-size: 0.92rem; margin: 0 0 24px;
+}
+.location-info__list {
+  margin: 0; display: grid;
+  grid-template-columns: 96px 1fr;
+  row-gap: 12px; column-gap: 16px;
+}
+.location-info__list dt {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  color: var(--ink-soft); letter-spacing: 0.05em;
+}
+.location-info__list dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+.location-map__placeholder {
+  background: var(--cloud);
+  border: 1px dashed var(--steel);
+  border-radius: 4px;
+  padding: 48px 32px;
+  text-align: center;
+  color: var(--graphite);
+  font-size: 0.94rem;
+}
+@media (max-width: 860px) {
+  .location-grid { grid-template-columns: 1fr; }
+}
+
