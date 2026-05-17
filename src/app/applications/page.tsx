@@ -29,7 +29,7 @@ export default function ApplicationsPage() {
         title={<>식품부터 산업재까지,<br />폭넓은 현장에서</>}
         description="이건시스템 밴드씰러는 다양한 산업 분야의 포장 라인에서 사용되고 있습니다. 모든 모델은 현장 실측 후 출고됩니다."
       />
-      <section className="container applications-section">
+      <section className="container section applications-section">
         <div className="applications-grid">
           {APPS.map((a, i) => (
             <article key={a.title} className="app-card">

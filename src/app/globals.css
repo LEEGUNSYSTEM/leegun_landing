@@ -163,7 +163,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   padding: 0 var(--gutter);
 }
 
-.section { padding: var(--space-section) 0; position: relative; }
+.section { padding-block: var(--space-section); position: relative; }
 .section-alt { background: var(--cloud); }
 
 /* === Section header (editorial: tag+title stacked left, desc right) === */

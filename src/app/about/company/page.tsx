@@ -16,7 +16,7 @@ export default function CompanyPage() {
         description="이건시스템(Leegun System Co., Ltd.)은 밴드씰러를 자체 설계·제조하는 포장 기계 전문 기업입니다. 식품·화학·농축산·의약 등 위생과 정밀이 요구되는 산업 현장에서 사용되고 있습니다."
       />
 
-      <section className="container">
+      <section className="container section">
         <div className="about-grid">
           {COMPANY_PILLARS.map((c, i) => (
             <article key={c.title} className="about-card">
@@ -47,7 +47,7 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      <section className="container">
+      <section className="container section">
         <InlineCTA
           title="포장 라인 컨설팅이 필요하신가요?"
           description="현장 사양에 맞는 라인업과 옵션 구성을 회신드립니다."
