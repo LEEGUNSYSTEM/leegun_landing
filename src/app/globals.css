@@ -603,7 +603,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-display-xxl);
-  line-height: 1.18;
+  line-height: var(--lh-heading);
   letter-spacing: -0.005em;
   color: var(--on-ink);
   text-wrap: pretty;
@@ -1780,7 +1780,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-size: 0.78rem;
   color: var(--graphite);
   margin-top: 8px;
-  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-family: var(--font-sans);
 }
 .product-image--placeholder .product-image__placeholder {
   display: flex; flex-direction: column;
@@ -1814,7 +1814,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .spec-table {
   width: 100%; min-width: 720px;
   border-collapse: collapse;
-  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
 }
 .spec-table thead th {
@@ -1862,7 +1862,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-weight: 800;
   line-height: 1.1;
   color: var(--ink);
-  margin: 16px 0 20px;
+  margin: 16px 0 24px;
   letter-spacing: -0.01em;
 }
 .page-hero__description {
