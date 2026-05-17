@@ -22,7 +22,7 @@ export default function FeaturesPage() {
         title={<>밀봉 품질을 결정하는<br />다섯 가지 설계 원칙</>}
         description="수십 년간 현장에서 축적된 기술이 한 대의 밴드씰러에 들어갑니다. 가격이 아닌 총 운용 비용으로 비교하세요."
       />
-      <section className="container features-layout">
+      <section className="container section features-layout">
         <aside className="features-aside">
           <p className="lead">
             가격이 아니라 <em>총 운용 비용</em>으로 비교하세요. 우리가 출고하는 모든 모델은 그 기준으로 설계되어 있습니다.
