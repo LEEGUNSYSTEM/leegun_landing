@@ -573,6 +573,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   gap: clamp(36px, 6vw, 64px);
 }
 
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
 .hero-meta {
   display: inline-flex;
   align-items: center;
@@ -583,6 +589,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   letter-spacing: var(--track-button);
   text-transform: uppercase;
   color: rgba(255,255,255,0.65);
+  margin: 0;
 }
 .hero-meta .dot {
   width: 6px; height: 6px;
@@ -603,12 +610,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-display-xxl);
-  line-height: var(--lh-heading);
+  line-height: 1.3;
   letter-spacing: -0.005em;
   color: var(--on-ink);
   text-wrap: pretty;
   word-break: keep-all;
   overflow-wrap: break-word;
+  margin: 0;
 }
 .hero-title .accent {
   font-style: normal;
@@ -619,14 +627,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .hero-subtitle {
   max-width: 56ch;
   font-size: var(--fs-body-lg);
-  line-height: 1.6;
+  line-height: 1.75;
   color: rgba(255,255,255,0.75);
+  margin: 0;
 }
 
 .hero-actions {
   display: flex;
   gap: var(--space-md);
   flex-wrap: wrap;
+  margin: 0;
 }
 .hero-actions .btn {
   background: var(--primary);
