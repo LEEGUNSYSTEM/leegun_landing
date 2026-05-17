@@ -69,8 +69,8 @@ const horizontal: CategoryContent = {
       code: 'HB-102',
       name: '탈기모터 장착 모델',
       category: 'horizontal',
-      representativeImageCode: 'HB-102P',
-      imageCaption: 'HB-102P 적용 이미지',
+      representativeImageCode: 'HB-102-SUS',
+      imageCaption: 'HB-102 SUS 사양 적용 이미지',
       features: [
         '다양한 필름에 안정적인 실링',
         '높이·각도·컨베이어 조절 가능',
