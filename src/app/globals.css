@@ -2035,3 +2035,40 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .product-model__body { grid-template-columns: 1fr; }
 }
 
+/* === Product page === */
+.product-models { padding: 24px 0 0; }
+.product-section-heading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  margin: 64px 0 16px;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 12px;
+}
+.product-options__list,
+.product-global__list { list-style: none; padding: 0; margin: 0; }
+.product-options__item {
+  display: flex; gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 0.96rem;
+}
+.product-options__code {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 80px;
+  letter-spacing: 0.05em;
+}
+.product-global__list li {
+  padding: 8px 0;
+  color: var(--ink-soft);
+}
+.product-global__list li::before {
+  content: '◆ ';
+  color: var(--primary);
+}
+
