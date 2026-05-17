@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { MobileNav } from './MobileNav';
 
 const NAV_ITEMS = [
@@ -32,10 +33,14 @@ export function Header() {
     <header id="header" className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="container header-inner">
         <a href="#" className="logo" aria-label="이건시스템 홈">
-          <span className="logo-mark">LEEGUN</span>
-          <span className="logo-text">
-            <strong>Band Sealer Mfg.</strong>
-          </span>
+          <Image
+            src="/leegunLogo.png"
+            alt="LEEGUN SYSTEM"
+            width={1080}
+            height={401}
+            priority
+            className="logo-image"
+          />
         </a>
 
         <nav id="main-nav" className="main-nav" aria-label="주 메뉴">

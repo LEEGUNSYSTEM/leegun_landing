@@ -133,6 +133,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
@@ -249,29 +250,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   );
   background-repeat: no-repeat;
   background-size: 100% 100%;
-}
-
-/* === Chevron decorations (HP wordmark echo) === */
-.chevron-decoration {
-  position: absolute;
-  top: 18%;
-  height: 64%;
-  width: 28px;
-  background: var(--primary);
-  border-radius: var(--r-none);
-  transform: skewX(-14deg);
-  pointer-events: none;
-  z-index: 1;
-}
-.chevron-decoration.left  { left: clamp(-12px, 1vw, 16px); }
-.chevron-decoration.right { right: clamp(-12px, 1vw, 16px); }
-.chevron-decoration.thin  { width: 12px; }
-.chevron-decoration.echo  {
-  background: transparent;
-  border: 2px solid var(--primary);
-}
-@media (max-width: 768px) {
-  .chevron-decoration { display: none; }
 }
 
 /* === Buttons (HP system: 4px radius — tracking/case neutralised for Korean labels) === */
@@ -399,39 +377,21 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 88px;
 }
 
 .logo {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
   letter-spacing: -0.01em;
 }
-.logo-mark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-display-xs);
-  letter-spacing: -0.01em;
-  color: var(--ink);
+.logo-image {
+  display: block;
+  height: 64px;
+  width: auto;
+  object-fit: contain;
 }
-.logo-text {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-left: 14px;
-  border-left: var(--rule) solid var(--hairline);
-}
-.logo-text strong {
-  font-family: var(--font-sans);
-  font-size: var(--fs-caption-sm);
-  font-weight: 600;
-  letter-spacing: var(--track-button);
-  text-transform: uppercase;
-  color: var(--graphite);
-}
-.logo-text small { display: none; }
-
 /* Nav */
 .main-nav .nav-list {
   display: flex;
@@ -502,7 +462,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* Mobile Nav */
 .mobile-nav {
   position: fixed;
-  top: 72px; left: 0; right: 0;
+  top: 88px; left: 0; right: 0;
   background: var(--canvas);
   border-top: var(--rule) solid var(--hairline);
   border-bottom: var(--rule) solid var(--hairline);
@@ -568,17 +528,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   padding: 140px 0 96px;
   overflow: hidden;
   isolation: isolate;
-}
-.hero-section::before {
-  /* Faint horizontal grid lines, subtle */
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to bottom, transparent 0, transparent calc(100% / 6 - 1px), rgba(255,255,255,0.04) calc(100% / 6 - 1px), rgba(255,255,255,0.04) calc(100% / 6));
-  background-size: 100% calc(100% / 6);
-  pointer-events: none;
-  z-index: 0;
 }
 .hero-section::after {
   /* Architectural conveyor strip at the base of the hero, full-bleed */
@@ -1647,13 +1596,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   flex-direction: column;
   gap: var(--space-md);
 }
-.footer-brand .logo-mark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-display-xs);
-  color: var(--on-primary);
-  letter-spacing: -0.01em;
+.footer-brand .footer-logo-image {
+  height: 84px;
+  width: auto;
   align-self: flex-start;
+  filter: brightness(0) invert(1);
 }
 .footer-brand strong {
   font-family: var(--font-sans);
@@ -1753,15 +1700,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   to   { background-position-x: 22px; }
 }
 
-@keyframes chevronSlideL {
-  from { opacity: 0; transform: skewX(-14deg) translateX(-40px); }
-  to   { opacity: 1; transform: skewX(-14deg) translateX(0); }
-}
-@keyframes chevronSlideR {
-  from { opacity: 0; transform: skewX(-14deg) translateX(40px); }
-  to   { opacity: 1; transform: skewX(-14deg) translateX(0); }
-}
-
 /* Hero entrance stagger */
 .hero-meta        { animation: fadeUp 600ms ease both; }
 .hero-title       { animation: fadeUp 700ms ease 80ms both; }
@@ -1769,10 +1707,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .hero-actions     { animation: fadeUp 700ms ease 240ms both; }
 .hero-stats       { animation: fadeUp 700ms ease 320ms both; }
 .hero-scroll-hint { animation: fadeUp 700ms ease 400ms both; }
-
-/* Chevron slide-in on hero load */
-.chevron-decoration.left  { animation: chevronSlideL 900ms cubic-bezier(.2,.7,.2,1) 220ms both; }
-.chevron-decoration.right { animation: chevronSlideR 900ms cubic-bezier(.2,.7,.2,1) 300ms both; }
 
 /* Ambient conveyor — barely-perceptible motion on hero base */
 .hero-section::after { animation: conveyorSlide 1.6s linear infinite; }

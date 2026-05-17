@@ -47,3 +47,6 @@ next-env.d.ts
 # Claude Code / oh-my-claudecode tooling (machine-local)
 .claude/
 .omc/
+
+# Visual brainstorming workspace
+.superpowers/

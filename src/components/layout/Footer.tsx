@@ -1,10 +1,18 @@
+import Image from 'next/image';
+
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-inner">
           <div className="footer-brand">
-            <span className="logo-mark">LEEGUN SYSTEM</span>
+            <Image
+              src="/leegunLogo.png"
+              alt="LEEGUN SYSTEM"
+              width={1080}
+              height={401}
+              className="logo-image footer-logo-image"
+            />
             <strong>Band Sealer Manufacturer</strong>
             <p>
               인천광역시 본사 / TEL (032) 584-9904

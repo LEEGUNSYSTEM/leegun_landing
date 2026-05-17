@@ -1,8 +1,6 @@
 export function Hero() {
   return (
     <section id="hero" className="hero-section">
-      <span className="chevron-decoration left" aria-hidden="true" />
-      <span className="chevron-decoration right" aria-hidden="true" />
       <div className="container hero-content">
         <div className="hero-meta">
           <span>Leegun System</span>
