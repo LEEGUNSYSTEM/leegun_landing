@@ -4,7 +4,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { inquirySchema, type InquiryInput } from '@/lib/inquiry-schema';
 
-export function ContactForm() {
+interface Props {
+  defaultModel?: string;
+}
+
+export function ContactForm({ defaultModel }: Props = {}) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -15,6 +19,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<InquiryInput>({
     resolver: zodResolver(inquirySchema),
+    defaultValues: defaultModel ? { productInterest: defaultModel } : undefined,
   });
 
   async function onSubmit(data: InquiryInput) {
