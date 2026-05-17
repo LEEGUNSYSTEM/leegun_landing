@@ -9,10 +9,13 @@ interface Props {
   height?: number;
 }
 
-export function ProductImage({ code, caption, width = 480, height = 320 }: Props) {
-  const [errored, setErrored] = useState(false);
+const EXTENSIONS = ['png', 'jpeg', 'jpg'] as const;
 
-  if (errored) {
+export function ProductImage({ code, caption, width = 480, height = 320 }: Props) {
+  const [extIndex, setExtIndex] = useState(0);
+  const exhausted = extIndex >= EXTENSIONS.length;
+
+  if (exhausted) {
     return (
       <figure className="product-image product-image--placeholder">
         <div
@@ -32,11 +35,12 @@ export function ProductImage({ code, caption, width = 480, height = 320 }: Props
   return (
     <figure className="product-image">
       <Image
-        src={`/products/${code}.png`}
+        key={EXTENSIONS[extIndex]}
+        src={`/products/${code}.${EXTENSIONS[extIndex]}`}
         alt={`${code} 제품 이미지`}
         width={width}
         height={height}
-        onError={() => setErrored(true)}
+        onError={() => setExtIndex((i) => i + 1)}
         sizes="(max-width: 768px) 100vw, 480px"
         priority={false}
       />
