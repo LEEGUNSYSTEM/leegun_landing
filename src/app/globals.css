@@ -603,7 +603,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-display-xxl);
-  line-height: 1.18;
+  line-height: var(--lh-heading);
   letter-spacing: -0.005em;
   color: var(--on-ink);
   text-wrap: pretty;
@@ -1047,7 +1047,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-weight: 700;
   letter-spacing: var(--track-button);
   color: var(--primary);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-sm);
 }
 .app-icon { display: none; }
 
@@ -1780,7 +1780,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-size: 0.78rem;
   color: var(--graphite);
   margin-top: 8px;
-  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-family: var(--font-sans);
 }
 .product-image--placeholder .product-image__placeholder {
   display: flex; flex-direction: column;
@@ -1814,24 +1814,24 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .spec-table {
   width: 100%; min-width: 720px;
   border-collapse: collapse;
-  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
 }
 .spec-table thead th {
   background: var(--ink-deep); color: var(--on-ink);
-  text-align: left; padding: 10px 12px;
+  text-align: left; padding: 12px;
   font-weight: 600; font-size: 0.78rem;
   letter-spacing: 0.02em;
 }
 .spec-table tbody th {
-  text-align: left; padding: 10px 12px;
+  text-align: left; padding: 12px;
   background: var(--cloud);
   font-weight: 600;
   border-bottom: 1px solid var(--line-2);
   white-space: nowrap;
 }
 .spec-table tbody td {
-  padding: 10px 12px;
+  padding: 12px;
   border-bottom: 1px solid var(--line-2);
   white-space: nowrap;
 }
@@ -1862,7 +1862,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-weight: 800;
   line-height: 1.1;
   color: var(--ink);
-  margin: 16px 0 20px;
+  margin: 16px 0 24px;
   letter-spacing: -0.01em;
 }
 .page-hero__description {
@@ -1935,8 +1935,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* === NavDropdown === */
 .nav-dropdown { position: relative; }
-.nav-dropdown__trigger { display: inline-flex; align-items: center; gap: 4px; }
-.nav-dropdown__chev { font-size: 0.7em; }
+.nav-dropdown__trigger { display: inline-flex; align-items: center; gap: 6px; }
+.nav-dropdown__chev { font-size: 0.7em; line-height: 1; }
 .nav-dropdown__panel {
   position: absolute; top: 100%; left: 0;
   min-width: 220px;
@@ -1944,17 +1944,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   border: 1px solid var(--hairline);
   box-shadow: 0 12px 32px rgba(0,0,0,0.08);
   padding: 8px 0;
-  margin-top: 0;
+  margin-top: 4px;
   list-style: none;
   z-index: 100;
 }
 .nav-dropdown__item {
   display: block;
-  padding: 10px 18px;
+  padding: 12px 18px;
   font-size: 0.92rem;
   color: var(--ink);
   text-decoration: none;
-  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-family: var(--font-sans);
   transition: background var(--transition), color var(--transition);
 }
 .nav-dropdown__item:hover,
