@@ -8,10 +8,10 @@ export function Footer() {
         <div className="footer-inner">
           <div className="footer-brand">
             <Image
-              src="/leegunLogo.png"
+              src="/leegunLogo2-trim.png"
               alt="LEEGUN SYSTEM"
-              width={1080}
-              height={401}
+              width={979}
+              height={542}
               className="logo-image footer-logo-image"
             />
             <strong>Band Sealer Manufacturer</strong>
