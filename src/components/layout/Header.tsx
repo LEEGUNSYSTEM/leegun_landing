@@ -23,6 +23,7 @@ const PRODUCT_ITEMS: DropdownItem[] = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname() || '/';
+  const isHome = pathname === '/';
 
   useEffect(() => {
     function onScroll() {
@@ -34,14 +35,17 @@ export function Header() {
   }, []);
 
   return (
-    <header id="header" className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <header
+      id="header"
+      className={`site-header${isHome ? ' over-hero' : ''}${scrolled ? ' scrolled' : ''}`}
+    >
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label="이건시스템 홈">
           <Image
-            src="/leegunLogo.png"
+            src="/leegunLogo2-trim.png"
             alt="LEEGUN SYSTEM"
-            width={1080}
-            height={401}
+            width={979}
+            height={542}
             priority
             className="logo-image"
           />

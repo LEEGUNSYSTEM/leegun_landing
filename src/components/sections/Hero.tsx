@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { ProductImage } from '@/components/ui/ProductImage';
+import { HeroSlideshow } from '@/components/sections/HeroSlideshow';
 
 export function Hero() {
   return (
-    <section id="hero" className="hero-section">
+    <section id="hero" className="hero-section hero-section--photo">
+      <HeroSlideshow variant="bleed" />
+      <div className="hero-scrim" aria-hidden="true" />
       <div className="container hero-content">
         <div className="hero-text">
           <div className="hero-meta">
@@ -25,9 +27,6 @@ export function Hero() {
             <Link href="/products/horizontal" className="btn btn-arrow">제품 라인업</Link>
             <Link href="/contact" className="btn btn-outline btn-arrow">견적 문의</Link>
           </div>
-        </div>
-        <div className="hero-visual">
-          <ProductImage code="HB-104P" width={520} height={400} />
         </div>
       </div>
       <div className="hero-scroll-hint">
