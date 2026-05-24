@@ -86,7 +86,10 @@
 .product-options__list,
 .product-global__list { list-style: none; padding: 0; margin: 0; }
 .product-options__item {
-  display: flex; gap: 16px;
+  display: grid;
+  grid-template-columns: 110px 180px 1fr;
+  gap: 16px;
+  align-items: baseline;
   padding: 14px 0;
   border-bottom: 1px solid var(--line-2);
   font-size: 0.96rem;
@@ -95,8 +98,23 @@
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
   color: var(--primary);
-  min-width: 80px;
   letter-spacing: 0.05em;
+}
+.product-options__label {
+  font-weight: 600;
+}
+.product-options__desc {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .product-options__item {
+    grid-template-columns: 90px 1fr;
+    row-gap: 4px;
+  }
+  .product-options__desc {
+    grid-column: 2 / -1;
+  }
 }
 .product-global__list li {
   padding: 8px 0;
