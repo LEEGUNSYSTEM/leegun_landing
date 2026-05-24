@@ -2026,32 +2026,146 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* === NavDropdown === */
 .nav-dropdown { position: relative; }
-.nav-dropdown__trigger { display: inline-flex; align-items: center; gap: 6px; }
-.nav-dropdown__chev { font-size: 0.7em; line-height: 1; }
-.nav-dropdown__panel {
-  position: absolute; top: 100%; left: 0;
-  min-width: 220px;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-  padding: 8px 0;
-  margin-top: 4px;
-  list-style: none;
-  z-index: 100;
+.nav-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
+.nav-dropdown__chev {
+  font-size: 0.7em;
+  line-height: 1;
+  transition: transform 280ms cubic-bezier(.2,.7,.2,1), opacity 200ms ease;
+  opacity: 0.7;
+  transform-origin: center;
+}
+.nav-dropdown:hover .nav-dropdown__chev,
+.nav-dropdown.is-open .nav-dropdown__chev {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Wrapper that owns the hover-bridge between trigger and panel,
+   so the cursor never crosses a dead zone. */
+.nav-dropdown__wrap {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 10px;            /* invisible bridge */
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 220ms cubic-bezier(.2,.7,.2,1),
+    transform 260ms cubic-bezier(.2,.7,.2,1),
+    visibility 0s linear 260ms;
+}
+.nav-dropdown.is-open .nav-dropdown__wrap {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 220ms cubic-bezier(.2,.7,.2,1),
+    transform 260ms cubic-bezier(.2,.7,.2,1),
+    visibility 0s linear 0s;
+}
+
+.nav-dropdown__panel {
+  min-width: 232px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 14px 32px -8px rgba(15, 36, 89, 0.18),
+    0 4px 10px -4px rgba(15, 36, 89, 0.08);
+  padding: 8px;
+  list-style: none;
+  overflow: hidden;
+}
+.nav-dropdown__panel > li {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: 0ms;
+}
+.nav-dropdown.is-open .nav-dropdown__panel > li {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(60ms + var(--i, 0) * 35ms);
+}
+
 .nav-dropdown__item {
-  display: block;
-  padding: 12px 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
   font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-sans);
-  transition: background var(--transition), color var(--transition);
+  border-radius: var(--r-sm);
+  transition:
+    background 200ms cubic-bezier(.2,.7,.2,1),
+    color 200ms ease,
+    padding-left 220ms cubic-bezier(.2,.7,.2,1);
+}
+.nav-dropdown__item-label {
+  position: relative;
+  z-index: 1;
+}
+.nav-dropdown__item-arrow {
+  display: inline-block;
+  font-size: 0.85em;
+  color: var(--primary);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(.2,.7,.2,1);
 }
 .nav-dropdown__item:hover,
-.nav-dropdown__item.is-current {
+.nav-dropdown__item:focus-visible {
   background: var(--accent-soft);
   color: var(--primary);
+  padding-left: 18px;
+  outline: none;
+}
+.nav-dropdown__item:hover .nav-dropdown__item-arrow,
+.nav-dropdown__item:focus-visible .nav-dropdown__item-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nav-dropdown__item.is-current {
+  color: var(--primary);
+  background: var(--accent-soft);
+}
+.nav-dropdown__item.is-current::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  background: var(--primary);
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown__wrap,
+  .nav-dropdown__panel > li,
+  .nav-dropdown__chev,
+  .nav-dropdown__item,
+  .nav-dropdown__item-arrow {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* === Hero split layout === */

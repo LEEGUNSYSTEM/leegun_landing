@@ -27,14 +27,14 @@ export function NavDropdown({ label, href, items, activePathname }: Props) {
   }
 
   function handleLeave() {
-    closeTimer.current = window.setTimeout(() => setOpen(false), 120);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 160);
   }
 
   const isActive = items.some((i) => activePathname.startsWith(i.href));
 
   return (
     <li
-      className="nav-dropdown"
+      className={`nav-dropdown${open ? ' is-open' : ''}`}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       onFocus={handleEnter}
@@ -49,21 +49,23 @@ export function NavDropdown({ label, href, items, activePathname }: Props) {
         {label}
         <span className="nav-dropdown__chev" aria-hidden="true">▾</span>
       </Link>
-      {open && (
+      <div className="nav-dropdown__wrap" aria-hidden={!open}>
         <ul className="nav-dropdown__panel" role="menu">
-          {items.map((it) => (
-            <li key={it.href} role="none">
+          {items.map((it, idx) => (
+            <li key={it.href} role="none" style={{ '--i': idx } as React.CSSProperties}>
               <Link
                 href={it.href}
                 className={`nav-dropdown__item${activePathname === it.href ? ' is-current' : ''}`}
                 role="menuitem"
+                tabIndex={open ? 0 : -1}
               >
-                {it.label}
+                <span className="nav-dropdown__item-label">{it.label}</span>
+                <span className="nav-dropdown__item-arrow" aria-hidden="true">→</span>
               </Link>
             </li>
           ))}
         </ul>
-      )}
+      </div>
     </li>
   );
 }
