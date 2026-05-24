@@ -11,7 +11,7 @@ export function Hero() {
           <div className="hero-meta">
             <span>Leegun System</span>
             <span className="dot" />
-            <span>Band Sealer Manufacturer / Since 2008</span>
+            <span>PACKAGINE MACHINE MANUFACTURER / SINCE 1996</span>
           </div>
           <h1 className="hero-title">
             어떠한 열가소성 필름도{' '}
@@ -19,9 +19,7 @@ export function Hero() {
             정밀 포장 기계
           </h1>
           <p className="hero-subtitle">
-            이건시스템은 수평형·수직형·중량물용 밴드씰러를 직접 설계하고 제작하는
-            제조 전문 기업입니다. 거셋백, 레토르트 파우치, 스탠드업 파우치까지 —
-            현장의 포장 환경에 정확히 맞는 한 대를 만듭니다.
+            (주)이건시스템은 수평형·수직형·중량물용 밴드씰러 및 진공포장기를 직접 설계하고 제작하는 제조 전문 기업입니다. 거셋백, 레토르트 파우치, 스탠드업 파우치까지 <br /> 현장의 포장 환경에 정확히 맞는 한 대를 만듭니다.
           </p>
           <div className="hero-actions">
             <Link href="/products/horizontal" className="btn btn-arrow">제품 라인업</Link>

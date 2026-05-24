@@ -8,7 +8,7 @@ import { MobileStickyCTA } from '@/components/layout/MobileStickyCTA';
 export const metadata: Metadata = {
   title: '이건시스템 | Band Sealer 전문 제조기업',
   description:
-    '이건시스템은 고성능 밴드씰러(Band Sealer) 전문 제조기업입니다. 수평형·수직형 다양한 모델로 모든 열가소성 필름 포장을 완벽하게 실링합니다.',
+    '(주)이건시스템은 수평형·수직형·중량물용 밴드씰러및 진공포장기를 직접 설계하고 제작하는 제조 전문 기업입니다. 거셋백, 레토르트 파우치, 스탠드업 파우치까지 — 현장의 포장 환경에 정확히 맞는 한 대를 만듭니다.',
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL
     ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
     : undefined,
