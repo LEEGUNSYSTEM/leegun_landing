@@ -33,6 +33,10 @@
 }
 .back-to-top:hover { background: var(--primary-deep); }
 
+@media (max-width: 860px) {
+  .back-to-top { bottom: calc(56px + 16px); }
+}
+
 /* ============================================================
    MOTION — entrance stagger, scroll reveal, ambient conveyor
    ============================================================ */

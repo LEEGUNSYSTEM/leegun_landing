@@ -124,7 +124,7 @@
 
   /* --- Layout --- */
   --container: 1366px;
-  --gutter:    clamp(20px, 4vw, 56px);
+  --gutter:    clamp(28px, 4vw, 56px);
   --rule:      1px;
   --transition: 200ms cubic-bezier(.2,.6,.2,1);
 }

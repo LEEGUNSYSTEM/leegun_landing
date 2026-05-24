@@ -9,7 +9,7 @@ export function MobileStickyCTA() {
         <span>전화 상담</span>
       </a>
       <Link href="/contact" className="mobile-sticky-cta__quote">
-        견적 문의 →
+        견적 및 A/S 문의
       </Link>
     </div>
   );

@@ -110,7 +110,7 @@ export function MobileNav({ aboutItems, productItems }: Props) {
           </li>
           <li>
             <Link href="/contact" className="mobile-nav-link mobile-cta" onClick={closeAll}>
-              견적 문의
+              견적 및 A/S 문의
             </Link>
           </li>
         </ul>

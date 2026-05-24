@@ -1,8 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { inquirySchema, type InquiryInput } from '@/lib/inquiry-schema';
+import { ProductDropdown, normalizeModelValue } from './ProductDropdown';
 
 interface Props {
   defaultModel?: string;
@@ -13,13 +14,16 @@ export function ContactForm({ defaultModel }: Props = {}) {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  const normalizedDefault = normalizeModelValue(defaultModel);
+
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<InquiryInput>({
     resolver: zodResolver(inquirySchema),
-    defaultValues: defaultModel ? { productInterest: defaultModel } : undefined,
+    defaultValues: normalizedDefault ? { productInterest: normalizedDefault } : undefined,
   });
 
   async function onSubmit(data: InquiryInput) {
@@ -105,26 +109,19 @@ export function ContactForm({ defaultModel }: Props = {}) {
       </div>
 
       <div className="form-group">
-        <label htmlFor="productInterest">관심 제품</label>
-        <select id="productInterest" {...register('productInterest')}>
-          <option value="">관심 있는 제품을 선택해 주세요</option>
-          <optgroup label="수평형 (Horizontal)">
-            <option value="HB-104">HB-104 (수평형 표준)</option>
-            <option value="HB-104P">HB-104P (수평형 + 인쇄)</option>
-            <option value="HB-102P">HB-102P (탈기 내장)</option>
-            <option value="HB-104D">HB-104D (더블 실링)</option>
-          </optgroup>
-          <optgroup label="수직형 (Vertical)">
-            <option value="HB-104V">HB-104V (수직형 표준)</option>
-            <option value="HB-104VP">HB-104VP (수직형 + 인쇄)</option>
-            <option value="HB-3620A">HB-3620A (수직형 5kg)</option>
-          </optgroup>
-          <optgroup label="중량물용">
-            <option value="HB-10420K">HB-10420K (20kg 중량물)</option>
-          </optgroup>
-          <option value="option">옵션 장치 (자동 계량기)</option>
-          <option value="etc">기타 / 상담 필요</option>
-        </select>
+        <label htmlFor="productInterest">관심 제품 · 문의 유형</label>
+        <Controller
+          name="productInterest"
+          control={control}
+          render={({ field }) => (
+            <ProductDropdown
+              id="productInterest"
+              value={field.value ?? ''}
+              onChange={field.onChange}
+            />
+          )}
+        />
+        <span className="field-error" role="alert">{errors.productInterest?.message}</span>
       </div>
 
       <div className="form-group">

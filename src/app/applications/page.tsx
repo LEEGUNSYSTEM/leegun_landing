@@ -27,7 +27,7 @@ export default function ApplicationsPage() {
       <PageHero
         eyebrow="Industries"
         title={<>식품부터 산업재까지,<br />폭넓은 현장에서</>}
-        description="이건시스템 밴드씰러는 다양한 산업 분야의 포장 라인에서 사용되고 있습니다. 모든 모델은 현장 실측 후 출고됩니다."
+        description="이건시스템 포장 기계는 다양한 산업 분야의 포장 라인에서 폭넓게 사용되고 있습니다. 모든 모델은 주문 후 생산이 진행되며, 고객사의 요구사항과 작업 환경을 고려해 제작됩니다."
       />
       <section className="container section applications-section">
         <div className="applications-grid">

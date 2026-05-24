@@ -83,7 +83,7 @@ export function Header() {
             </li>
             <li>
               <Link href="/contact" className="nav-link nav-cta">
-                견적 문의
+                견적 및 A/S 문의
               </Link>
             </li>
           </ul>

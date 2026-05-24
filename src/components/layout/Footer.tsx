@@ -14,11 +14,11 @@ export function Footer() {
               height={542}
               className="logo-image footer-logo-image"
             />
-            <strong>Band Sealer Manufacturer</strong>
-            <p>
-              인천광역시 본사 / TEL (032) 584-9904
+            <strong>“PURSUIT OF PERFECT PACKAGING”</strong>
+            <p className="footer-meta">
+              (주)이건시스템 · 인천광역시 동구 방축로37번길 45
               <br />
-              www.leegun.com
+              Tel. (032) 584-9904 · Fax. (032) 584-9905 · E-mail leegunhq@gmail.com · www.leegun.com
             </p>
           </div>
 
@@ -27,7 +27,7 @@ export function Footer() {
             <Link href="/products/horizontal">제품 안내</Link>
             <Link href="/features">핵심 기술</Link>
             <Link href="/applications">적용 분야</Link>
-            <Link href="/contact">견적 문의</Link>
+            <Link href="/contact">견적 및 A/S 문의</Link>
             <Link href="/privacy">개인정보 처리방침</Link>
           </nav>
         </div>
