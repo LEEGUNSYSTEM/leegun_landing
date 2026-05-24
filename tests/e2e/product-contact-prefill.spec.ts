@@ -6,13 +6,13 @@ test.describe('product to contact prefill', () => {
     await page.locator('.inline-cta__btn').first().click();
     await expect(page).toHaveURL(/\/contact\?model=HB-104/);
 
-    const select = page.getByLabel(/관심 제품/);
-    await expect(select).toHaveValue('HB-104');
+    const trigger = page.getByLabel(/관심 제품/);
+    await expect(trigger).toContainText('HB-104');
   });
 
   test('direct /contact has empty product field', async ({ page }) => {
     await page.goto('/contact');
-    const select = page.getByLabel(/관심 제품/);
-    await expect(select).toHaveValue('');
+    const trigger = page.getByLabel(/관심 제품/);
+    await expect(trigger).toContainText('관심 있는 제품');
   });
 });
