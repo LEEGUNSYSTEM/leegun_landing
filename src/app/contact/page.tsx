@@ -13,7 +13,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="견적 문의"
-        description="포장하려는 제품과 형태, 처리 수량을 알려주시면 가장 적합한 모델과 옵션 구성을 회신드립니다. 영업일 기준 1일 이내 답변드립니다."
+        description="포장하려는 제품과 형태, 백 사이즈를 알려주시면 가장 적합한 모델과 옵션 구성을 회신드립니다. 영업일 기준 3일 이내에 연락을 드릴 것입니다."
       />
       <Suspense fallback={null}>
         <ContactPanel />

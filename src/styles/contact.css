@@ -250,6 +250,17 @@
   text-underline-offset: 3px;
 }
 
+.info-meta {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-md);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--graphite);
+  letter-spacing: 0;
+}
+
 /* Catalog card — accent blue slab */
 .catalog-card {
   background: var(--primary);

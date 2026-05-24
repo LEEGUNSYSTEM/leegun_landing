@@ -35,7 +35,10 @@ export function ContactPanel() {
               <li>
                 <div>
                   <strong>Hours.</strong>
-                  <span>{CONTACT_INFO.hours}</span>
+                  <span>
+                    {CONTACT_INFO.hours}
+                    <em className="info-meta">{CONTACT_INFO.closedNote}</em>
+                  </span>
                 </div>
               </li>
             </ul>
