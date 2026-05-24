@@ -1,0 +1,87 @@
+/* ============================================================
+   FOOTER — ink slab closer with conveyor strip on top
+   ============================================================ */
+.site-footer {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 64px 0 32px;
+  position: relative;
+}
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--primary) 0 14px,
+    transparent 14px 22px
+  );
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xxl);
+  align-items: start;
+  text-align: left;
+  padding-bottom: var(--space-xxl);
+  border-bottom: var(--rule) solid rgba(255,255,255,0.15);
+  margin-bottom: var(--space-xl);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.footer-brand .footer-logo-image {
+  height: 84px;
+  width: auto;
+  align-self: flex-start;
+  filter: brightness(0) invert(1);
+}
+.footer-brand strong {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+.footer-brand p {
+  font-size: var(--fs-caption-md);
+  color: rgba(255,255,255,0.55);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm) var(--space-xxl);
+  justify-content: end;
+}
+.footer-nav a {
+  font-size: var(--fs-caption-md);
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  transition: color var(--transition);
+  letter-spacing: -0.005em;
+}
+.footer-nav a:hover { color: var(--primary-bright); }
+
+.footer-copy {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 500;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .footer-inner { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .footer-nav { justify-content: start; }
+}

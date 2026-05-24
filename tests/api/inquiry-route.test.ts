@@ -19,7 +19,7 @@ import { sendInquiryEmail } from '@/lib/email';
 import { getDb } from '@/lib/firebase-admin';
 
 const validPayload = {
-  company: '디파트',
+  company: '목동',
   contactName: '김민규',
   email: 'minkyu@example.com',
   phone: '010-1234-5678',

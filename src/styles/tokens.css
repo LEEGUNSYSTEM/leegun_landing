@@ -1,0 +1,130 @@
+/* ============================================================
+   이건시스템 (Leegun System) — Band Sealer Manufacturer
+   HP-system inspired commercial-catalog skin
+   Tokens: HP Electric Blue, Manrope, soft-lift cards, dark slabs
+   ============================================================ */
+
+/* === Tokens === */
+:root {
+  /* --- Brand / Accent --- */
+  --primary:        #16306A;   /* Leegun Deep Navy (logo) */
+  --primary-bright: #27478A;
+  --primary-deep:   #0F2459;
+  --primary-soft:   #cdd5e6;
+  --on-primary:     #ffffff;
+
+  /* --- Surface --- */
+  --canvas:         #ffffff;
+  --paper:          #ffffff;
+  --cloud:          #f7f7f7;
+  --fog:            #e8e8e8;
+  --steel:          #c2c2c2;
+  --hairline:       #e8e8e8;
+
+  /* --- Text --- */
+  --ink:            #1a1a1a;
+  --ink-deep:       #000000;
+  --ink-soft:       #292929;
+  --on-ink:         #ffffff;
+  --charcoal:       #3d3d3d;
+  --graphite:       #636363;
+
+  /* --- Semantic --- */
+  --error:          #b3262b;
+  --error-soft:     #f9d4d2;
+  --success:        #1f6f3a;
+  --bloom-coral:    #ff5050;
+  --bloom-rose:     #f9d4d2;
+  --bloom-deep:     #b3262b;
+  --storm-deep:     #356373;
+
+  /* Legacy aliases preserved so unmigrated rules keep working */
+  --ink-2:          var(--charcoal);
+  --ink-3:          var(--graphite);
+  --ink-4:          var(--steel);
+  --line:           var(--hairline);
+  --line-2:         #ededed;
+  --surface:        var(--canvas);
+  --night:          var(--ink);
+  --night-2:        var(--ink-soft);
+  --accent:         var(--primary);
+  --accent-ink:     var(--primary-deep);
+  --accent-soft:    rgba(22, 48, 106, 0.08);
+  --paper-2:        var(--cloud);
+
+  /* --- Typography --- */
+  --font-sans: 'Manrope', 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: var(--font-sans);   /* HP runs one family; tracking does the lifting */
+
+  --fs-display-xxl: clamp(2.5rem, 6.4vw, 4.5rem);   /* 40–72px */
+  --fs-display-xl:  clamp(2.25rem, 5vw, 3.5rem);    /* 36–56px */
+  --fs-display-lg:  clamp(1.875rem, 4vw, 2.75rem);  /* 30–44px */
+  --fs-display-md:  clamp(1.5rem, 3vw, 2rem);       /* 24–32px */
+  --fs-display-sm:  1.5rem;     /* 24px */
+  --fs-display-xs:  1.25rem;    /* 20px */
+  --fs-body-lg:     1.125rem;   /* 18px */
+  --fs-body-md:     1rem;       /* 16px */
+  --fs-caption-md:  0.875rem;   /* 14px */
+  --fs-caption-sm:  0.75rem;    /* 12px */
+  --fs-button-md:   0.875rem;   /* 14px */
+  --fs-price-md:    1.5rem;     /* 24px */
+
+  /* Legacy size aliases */
+  --fs-micro:       0.6875rem;
+  --fs-label:       0.75rem;
+  --fs-sm:          0.875rem;
+  --fs-card:        0.9375rem;
+  --fs-base:        1rem;
+  --fs-lg:          1.0625rem;
+  --fs-card-title:  1.25rem;
+  --fs-code:        1.375rem;
+  --fs-lead:        1.5rem;
+  --fs-stat:        clamp(1.75rem, 3vw, 2.25rem);
+  --fs-section:     var(--fs-display-lg);
+  --fs-hero:        var(--fs-display-xxl);
+
+  --lh-display: 1.0;
+  --lh-heading: 1.2;
+  --lh-body:    1.5;
+
+  --track-display:  -0.02em;
+  --track-heading:  -0.01em;
+  --track-body:     0;
+  --track-button:   0.05em;   /* uppercase button labels */
+
+  /* Legacy tracking aliases */
+  --tracking-display: var(--track-display);
+  --tracking-heading: var(--track-heading);
+  --tracking-body:    var(--track-body);
+  --tracking-mono:    var(--track-button);
+
+  /* --- Spacing --- */
+  --space-xxs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  20px;
+  --space-xl:  24px;
+  --space-xxl: 32px;
+  --space-section: clamp(56px, 9vw, 80px);
+
+  /* --- Radius --- */
+  --r-none: 0;
+  --r-xs:   2px;
+  --r-sm:   3px;
+  --r-md:   4px;
+  --r-lg:   8px;
+  --r-xl:   16px;
+  --r-pill: 9999px;
+
+  /* --- Elevation --- */
+  --shadow-soft:  0 2px 8px rgba(26, 26, 26, 0.08);
+  --shadow-float: 0 8px 24px rgba(26, 26, 26, 0.12);
+
+  /* --- Layout --- */
+  --container: 1366px;
+  --gutter:    clamp(20px, 4vw, 56px);
+  --rule:      1px;
+  --transition: 200ms cubic-bezier(.2,.6,.2,1);
+}
