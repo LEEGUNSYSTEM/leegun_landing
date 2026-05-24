@@ -1,0 +1,320 @@
+/* ============================================================
+   CONTACT — white form on white band + sidebar with catalog card
+   ============================================================ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 64px);
+  align-items: start;
+}
+
+.contact-form {
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  padding: clamp(28px, 4vw, 48px);
+  box-shadow: var(--shadow-soft);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+}
+
+.form-group label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-md);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.form-group label .required { color: var(--error); margin-left: 4px; }
+
+.required { color: var(--error); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: var(--rule) solid var(--steel);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-md);
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  font-weight: 500;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--steel);
+  font-weight: 400;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(2, 74, 216, 0.16);
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%231a1a1a' stroke-width='1.5' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  border-color: var(--error);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 132px;
+  line-height: 1.5;
+}
+
+.field-error {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--error);
+  min-height: 1em;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: var(--space-xl);
+  padding-top: 4px;
+}
+
+.form-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: var(--rule) solid var(--steel);
+  border-radius: var(--r-xs);
+  background: var(--canvas);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+}
+.form-check input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.form-check input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px; top: 1px;
+  width: 5px; height: 10px;
+  border: solid var(--on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.form-check label {
+  font-size: var(--fs-caption-md);
+  color: var(--charcoal);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.form-check label a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--primary);
+}
+
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-xxl);
+  background: var(--paper);
+  border: var(--rule) solid var(--primary);
+  border-radius: var(--r-xl);
+  text-align: left;
+  margin-top: 0;
+  box-shadow: var(--shadow-soft);
+}
+.form-success::before {
+  content: '✓ RECEIVED';
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-md);
+  font-weight: 700;
+  letter-spacing: var(--track-button);
+  color: var(--primary);
+}
+.form-success i { display: none; }
+.form-success p {
+  font-size: var(--fs-body-lg);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+/* Sidebar */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.info-card {
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  padding: var(--space-xxl);
+  box-shadow: var(--shadow-soft);
+}
+
+.info-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xs);
+  font-weight: 600;
+  letter-spacing: var(--track-heading);
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.info-subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-md);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: var(--space-xl);
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: var(--space-xl);
+}
+
+.info-list li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: var(--rule) solid var(--hairline);
+}
+.info-list li:last-of-type { border-bottom: var(--rule) solid var(--hairline); }
+
+.info-list li > i { display: none; }
+.info-list li > div { display: contents; }
+
+.info-list li strong {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 700;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-top: 4px;
+}
+
+.info-list li a,
+.info-list li span {
+  font-size: var(--fs-body-md);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.info-list li a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Catalog card — accent blue slab */
+.catalog-card {
+  background: var(--primary);
+  color: var(--on-primary);
+  text-align: left;
+  padding: var(--space-xxl);
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.catalog-card::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 140px;
+  height: 140%;
+  background: rgba(255,255,255,0.07);
+  transform: skewX(-14deg);
+  pointer-events: none;
+}
+.catalog-icon { display: none; }
+.catalog-card h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xs);
+  font-weight: 700;
+  color: var(--on-primary);
+  margin-bottom: 4px;
+  letter-spacing: var(--track-heading);
+  position: relative;
+  z-index: 1;
+}
+.catalog-card::before {
+  content: 'PDF / 2026';
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 700;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: var(--space-md);
+  position: relative;
+  z-index: 1;
+}
+.catalog-card p {
+  font-size: var(--fs-body-md);
+  color: rgba(255,255,255,0.85);
+  line-height: 1.55;
+  margin-bottom: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+.catalog-card .btn-light-outline {
+  position: relative;
+  z-index: 1;
+  width: auto;
+}
+
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .info-list li { grid-template-columns: 1fr; gap: 4px; }
+  .info-list li strong { padding-top: 0; }
+}

@@ -1,0 +1,172 @@
+/* ============================================================
+   HERO — dark ink slab, HP chevron pair on edges, conveyor at base
+   ============================================================ */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--on-ink);
+  display: flex;
+  align-items: flex-end;
+  padding: 140px 0 96px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-section::after {
+  /* Architectural conveyor strip at the base of the hero, full-bleed */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--primary) 0 14px,
+    transparent 14px 22px
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 64px);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-md);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin: 0;
+}
+.hero-meta .dot {
+  width: 6px; height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-caption-md);
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-display-xxl);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--on-ink);
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+.hero-title .accent {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--primary-bright);
+}
+
+.hero-subtitle {
+  max-width: 56ch;
+  font-size: var(--fs-body-lg);
+  line-height: 1.75;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin: 0;
+}
+.hero-actions .btn {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.hero-actions .btn:hover { background: var(--primary-bright); border-color: var(--primary-bright); }
+.hero-actions .btn-outline {
+  background: transparent;
+  color: var(--on-ink);
+  border-color: rgba(255,255,255,0.55);
+}
+.hero-actions .btn-outline:hover {
+  background: var(--canvas);
+  color: var(--ink);
+  border-color: var(--canvas);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--rule) solid rgba(255,255,255,0.18);
+  padding-top: var(--space-xxl);
+  gap: 0;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 0 var(--space-xl);
+  border-left: var(--rule) solid rgba(255,255,255,0.18);
+}
+.stat-item:first-child { border-left: 0; padding-left: 0; }
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-stat);
+  line-height: 1;
+  color: var(--on-ink);
+  letter-spacing: var(--track-display);
+}
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.stat-divider { display: none; }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 24px; right: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-sm);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  z-index: 3;
+}
+.hero-scroll-hint::after {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: rgba(255,255,255,0.4);
+}

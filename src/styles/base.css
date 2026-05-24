@@ -1,0 +1,225 @@
+/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-md);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--canvas);
+  overflow-x: hidden;
+  font-feature-settings: 'ss01', 'cv11';
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; }
+::selection { background: var(--primary); color: var(--on-primary); }
+
+/* === Layout primitives === */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section { padding-block: var(--space-section); position: relative; }
+.section-alt { background: var(--cloud); }
+
+/* === Section header (editorial: tag+title stacked left, desc right) === */
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 6vw, 80px);
+  row-gap: var(--space-md);
+  align-items: end;
+  padding-bottom: clamp(40px, 6vw, 64px);
+  margin-bottom: clamp(48px, 7vw, 72px);
+  border-bottom: var(--rule) solid var(--hairline);
+}
+.section-header > .section-tag   { grid-column: 1; grid-row: 1; align-self: start; }
+.section-header > .section-title { grid-column: 1; grid-row: 2; }
+.section-header > .section-desc  { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-left: 0; }
+
+.section-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption-md);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0;
+}
+.section-tag::before {
+  /* Mini conveyor — three short blue rectangles standing in for rollers */
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--primary) 0 6px,
+    transparent 6px 10px
+  );
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-display-lg);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.section-desc {
+  font-size: var(--fs-body-md);
+  color: var(--charcoal);
+  line-height: 1.65;
+  max-width: 44ch;
+  margin-left: auto;
+  align-self: end;
+}
+
+@media (max-width: 800px) {
+  .section-header { grid-template-columns: 1fr; align-items: start; row-gap: 16px; }
+  .section-header > .section-tag,
+  .section-header > .section-title,
+  .section-header > .section-desc {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+}
+
+/* === Conveyor-line motif === */
+/* Architectural strip echoing band-sealer conveyors. Used full-bleed below hero. */
+.conveyor-line {
+  width: 100%;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--primary) 0 14px,
+    transparent 14px 22px
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* === Buttons (HP system: 4px radius — tracking/case neutralised for Korean labels) === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 var(--space-xl);
+  font-family: var(--font-sans);
+  font-size: var(--fs-button-md);
+  font-weight: 600;
+  letter-spacing: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: var(--rule) solid var(--primary);
+  border-radius: var(--r-md);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:hover { background: var(--primary-deep); border-color: var(--primary-deep); color: var(--on-primary); }
+.btn:active { background: var(--primary-deep); border-color: var(--primary-deep); transform: translateY(1px); }
+.btn:disabled { background: var(--steel); border-color: var(--steel); color: var(--on-primary); cursor: not-allowed; }
+
+.btn-outline {
+  background: var(--canvas);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: var(--on-primary); }
+
+.btn-outline-ink {
+  background: var(--canvas);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-outline-ink:hover { background: var(--ink); color: var(--on-primary); }
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+.btn-ink:hover { background: var(--canvas); color: var(--ink); }
+
+.btn-light-outline {
+  background: transparent;
+  color: var(--on-primary);
+  border-color: rgba(255,255,255,0.4);
+}
+.btn-light-outline:hover { background: var(--canvas); color: var(--ink); border-color: var(--canvas); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--primary);
+  padding: 0 4px;
+  height: auto;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.btn-ghost:hover { background: transparent; color: var(--primary-deep); }
+
+.btn-product {
+  width: 100%;
+  height: 44px;
+  background: var(--canvas);
+  color: var(--primary);
+  border-color: var(--primary);
+  margin-top: var(--space-xl);
+}
+.btn-product:hover { background: var(--primary); color: var(--on-primary); }
+
+.btn-phone {
+  width: 100%;
+  background: var(--ink);
+  color: var(--on-primary);
+  border-color: var(--ink);
+}
+.btn-phone:hover { background: var(--canvas); color: var(--ink); }
+
+.btn-sm {
+  height: 36px;
+  padding: 0 var(--space-md);
+  font-size: var(--fs-caption-md);
+  letter-spacing: 0;
+}
+
+.btn-submit {
+  width: 100%;
+  height: 52px;
+  font-size: var(--fs-button-md);
+}
+
+.btn-arrow::after {
+  content: '→';
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: transform var(--transition);
+}
+.btn:hover.btn-arrow::after { transform: translateX(4px); }
