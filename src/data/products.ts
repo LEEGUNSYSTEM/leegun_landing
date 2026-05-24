@@ -77,7 +77,7 @@ const horizontal: CategoryContent = {
         '거셋백·레토르트 파우치 대응',
         '압착 롤러로 안정적인 접착 성능 제공',
         '내구성을 높인 히터 적용',
-        '봉투 내부 공기 제거 기능으로 파손 방지',
+        '**봉투 내부 공기 제거 기능으로 파손 방지**',
         '자동계량기(AW, SY) 연동 가능',
       ],
     },
@@ -86,6 +86,9 @@ const horizontal: CategoryContent = {
     { code: 'P', label: '날인기', description: 'Lot No. 인쇄 기능 내장' },
     { code: 'D', label: '더블실바', description: '접착력 강화 (히터 4 EA)' },
     { code: 'M', label: '최대 접착속도', description: '0~18m/min, 컨베이어 길이 2,500mm, 실링폭 3mm' },
+    { code: 'SUS', label: 'SUS304 FRAME', description: '기계 부식방지, 기기의 수명 증가' },
+    { code: 'R', label: '압착롤러', description: '민무늬 / 방사형 / 일자형 중 선택' },
+    { code: '←', label: '역방향', description: '투입부: 좌 → 우 (역방향), 우 → 좌 (정방향)' },
   ],
   specs: {
     columns: [
@@ -126,7 +129,7 @@ const vertical: CategoryContent = {
       name: '수직형 표준 모델',
       category: 'vertical',
       representativeImageCode: 'HB-104VP',
-      imageCaption: 'HB-104VP 적용 이미지',
+      imageCaption: 'HB-104VP(STAND-260) 적용 이미지',
       features: [
         '액체·분체처럼 쏟아지기 쉬운 내용물 포장에 적합',
         '스탠드 파우치 포장에 효과적',
@@ -140,6 +143,9 @@ const vertical: CategoryContent = {
     { code: 'D', label: '더블실바', description: '접착력 강화 (히터 4 EA)' },
     { code: 'STAND-260', label: '스탠드 높이 연장', description: '260mm 연장' },
     { code: 'STAND-520', label: '스탠드 높이 연장', description: '520mm 연장' },
+    { code: 'SUS', label: 'SUS304 FRAME', description: '기계 부식방지, 기기의 수명 증가' },
+    { code: 'R', label: '압착롤러', description: '민무늬 / 방사형 / 일자형 중 선택' },
+    { code: '←', label: '역방향', description: '투입부: 좌 → 우 (역방향), 우 → 좌 (정방향)' },
   ],
   specs: {
     columns: [
@@ -176,11 +182,13 @@ const heavy: CategoryContent = {
       name: 'HB-3620A 경제형 모델',
       category: 'heavy',
       representativeImageCode: 'HB-104-20K',
+      imageCaption: 'HB-104-20K 적용 이미지',
       features: [
         'HB-3620A의 경제형 모델',
         '컨베이어 독립 구동 방식',
         '별도 장치 추가 시 속도 조절 가능',
-        '10kg 내 제품 포장에 적합',
+        '10kg~20kg 제품 포장에 적합',
+        '컨베이어 길이 : 3.5m(표준), 5m(선택)',
       ],
     },
     {
@@ -188,6 +196,7 @@ const heavy: CategoryContent = {
       name: '중포장 표준 모델',
       category: 'heavy',
       representativeImageCode: 'HB-3620A',
+      imageCaption: 'HB-3620A 적용 이미지',
       features: [
         '실바 간격과 압력 조절이 가능해 높은 접착 강도 구현',
         '방진형 컨트롤 박스 적용',
@@ -203,6 +212,9 @@ const heavy: CategoryContent = {
     { code: 'P', label: '날인기', description: 'Lot No. 인쇄 기능 내장 (HB-104-20K, HB-3620A)' },
     { code: 'CONV-3.5M', label: '컨베이어 길이', description: '3.5M (표준)' },
     { code: 'CONV-5M', label: '컨베이어 길이', description: '5M (선택)' },
+    { code: 'SUS', label: 'SUS304 FRAME', description: '기계 부식방지, 기기의 수명 증가 (HB-3620 시리즈 제외)' },
+    { code: 'R', label: '압착롤러', description: '민무늬 / 방사형 / 일자형 중 선택' },
+    { code: '←', label: '역방향', description: '투입부: 좌 → 우 (역방향), 우 → 좌 (정방향)' },
   ],
   specs: {
     columns: [
@@ -218,12 +230,8 @@ const heavy: CategoryContent = {
       { model: 'HB-104-20K', values: { speed: '0~10m/min', heater: '400W X 4ea', power: '2055W', cooling: '강제공냉식', conveyor: 'W200 X L3500', dimension: 'W630 X L3500 X H1560' } },
       { model: 'HB-3620A',   values: { speed: '0~18m/min', heater: '400W X 8ea', power: '3.7kW', cooling: '수냉식',     conveyor: '—',             dimension: 'W920 X L1990 X H1850' } },
     ],
-    footnote: '접착선 넓이: 표준 10mm (선택: 3, 6, 15mm) / 온도조절: 0~300°C / HB-3620A 냉각방식: 수냉식',
+    footnote: '접착선 넓이(Seal Width): 표준10mm(선택: 3, 6, 15mm) / 온도조절(Heat control):0~300°C / 냉각방식(Cooling) : 강제공냉식 / 3620A : 수냉식(소요전력 350W 추가)',
   },
-  globalNote: [
-    'SUS 304 적용 가능 (HB-3620 시리즈 제외)',
-    '압착롤러: 민무늬 / 방사형 / 일자형 중 선택',
-  ],
 };
 
 const vacuum: CategoryContent = {
@@ -232,7 +240,7 @@ const vacuum: CategoryContent = {
   navLabel: '진공 포장',
   pageTitle: '진공 포장기 — M 시리즈',
   eyebrow: '04 / Vacuum Packaging',
-  intro: '복식 챔버 구조로 높은 작업 효율을 제공합니다. SUS304 적용으로 내구성과 위생성을 강화했으며 액체·유동성 제품 포장에도 효과적입니다.',
+  intro: '복식 챔버 구조로 높은 작업 효율을 제공합니다. SUS304 적용으로 내구성과 위생성을 강화했으며 액체·유동성 제품 포장에도 효과적입니다.\n\nM-22, M-23 모델은 복식 챔버 구조로 설계되어 높은 작업 효율을 제공하며, SUS304 적용으로 내구성과 위생성을 더욱 강화했습니다.\n\nM-430 모델은 자동 벨트식 진공포장기로, M-22, M-23 모델보다 한층 편안한 작업환경을 제공하고 액체 및 유동성 제품 포장에도 효과적으로 사용할 수 있습니다.',
   models: [
     {
       code: 'M-22',
@@ -290,9 +298,9 @@ const vacuum: CategoryContent = {
       { key: 'dimension', label: '외형치수' },
     ],
     rows: [
-      { model: 'M-22',  values: { cycle: '2~3', chamber: '750 X 680 X 110',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: '—' } },
-      { model: 'M-33',  values: { cycle: '2~3', chamber: '750 X 680 X 180',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: '—' } },
-      { model: 'M-430', values: { cycle: '3~4', chamber: '430 X 1100 X 80',  sealImprint: '10 X 1100',       sealDistance: '—',   power: '3PH, 220/380V, 7kW',   pump: '100~200m³/h', dimension: 'W1750 X D1550 X H1200' } },
+      { model: 'M-22',  values: { cycle: '2~3', chamber: '750 X 680 X 110',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: 'W820 X L1740 X H1030' } },
+      { model: 'M-33',  values: { cycle: '2~3', chamber: '750 X 680 X 180',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: 'W820 X L1740 X H1030' } },
+      { model: 'M-430', values: { cycle: '3~4', chamber: '430 X 1100 X 80',  sealImprint: '10 X 1100',       sealDistance: 'X',   power: '3PH, 220/380V, 7kW',   pump: '100~200m³/h', dimension: 'W1750 X D1550 X H1200' } },
     ],
     footnote: 'M-22 / M-33 외형치수는 추후 보강 예정',
   },
@@ -311,6 +319,7 @@ const etc: CategoryContent = {
       name: '컨베이어',
       category: 'etc',
       representativeImageCode: 'CONVEYOR',
+      imageCaption: '컨베이어 3.5M 적용 이미지',
       features: [
         '포장 라인 구성에 맞춰 선택 가능',
         '길이 선택: 3.5M (표준) / 5M (선택)',
@@ -319,6 +328,7 @@ const etc: CategoryContent = {
   ],
   options: [
     { code: 'SPEED-CTRL', label: '속도 조절', description: '컨베이어 속도 가변 옵션' },
+    { code: 'L', label: '길이 선택', description: '3.5M (표준), 5M (선택)' },
   ],
 };
 
