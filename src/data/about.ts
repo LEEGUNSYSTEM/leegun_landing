@@ -13,23 +13,23 @@ export const COMPANY_PILLARS = [
   },
   {
     title: '사후 지원',
-    desc: '납품 이후에도 정기 점검과 부품 교체, 기술 상담을 직접 대응합니다. 일회성 거래가 아닙니다.',
+    desc: '납품 이후에도 A/S, 기술 상담을 직접 대응합니다. 일회성 거래가 아닙니다.',
   },
 ] as const;
 
 export const TRUST_STATS = [
-  { value: '100%', suffix: '%', numeric: 100, label: 'Sealing coverage' },
+  { value: '99%', suffix: '%', numeric: 99, label: 'Sealing coverage' },
   { value: '20kg', suffix: 'kg', numeric: 20, label: 'Max payload' },
   { value: 'SUS304', label: 'Material grade' },
   { value: 'Heater', label: 'Durability assured' },
 ] as const;
 
 export const LOCATION = {
-  address: '인천 동구 방축로37번길 45',
+  address: '인천광역시 동구 방축로37번길 45',
   addressEn: '',
   transit: '',
   parking: '',
-  mapEmbedSrc: '',
+  mapEmbedSrc: `https://maps.google.com/maps?q=${encodeURIComponent('인천광역시 동구 방축로37번길 45')}&hl=ko&z=17&output=embed`,
 };
 
 export const PROJECTS_PLACEHOLDER = {
