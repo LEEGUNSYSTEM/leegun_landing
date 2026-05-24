@@ -6,6 +6,15 @@ interface Props {
   index: number;
 }
 
+function renderFeature(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={i}>{part.slice(2, -2)}</strong>
+      : <span key={i}>{part}</span>
+  );
+}
+
 export function ProductModelSection({ model, index }: Props) {
   return (
     <article className="product-model" id={`model-${model.code.toLowerCase()}`}>
@@ -29,7 +38,7 @@ export function ProductModelSection({ model, index }: Props) {
           <h3 className="product-model__subhead">특징</h3>
           <ul className="product-model__features">
             {model.features.map((f, i) => (
-              <li key={i}>{f}</li>
+              <li key={i}>{renderFeature(f)}</li>
             ))}
           </ul>
           {model.applications && model.applications.length > 0 && (
@@ -37,7 +46,7 @@ export function ProductModelSection({ model, index }: Props) {
               <h3 className="product-model__subhead">적용 분야</h3>
               <ul className="product-model__features">
                 {model.applications.map((a, i) => (
-                  <li key={i}>{a}</li>
+                  <li key={i}>{renderFeature(a)}</li>
                 ))}
               </ul>
             </>

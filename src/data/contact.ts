@@ -4,5 +4,6 @@ export const CONTACT_INFO = {
   tel: '032-584-9904',
   telDisplay: '(032) 584-9904',
   web: 'http://www.leegun.com',
-  hours: '평일 09:00 – 18:00',
+  hours: '평일 08:00 – 17:00 (GMT +9)',
+  closedNote: '📅 토·일·공휴일 휴무',
 } as const;

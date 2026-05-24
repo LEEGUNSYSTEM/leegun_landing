@@ -39,10 +39,8 @@ export function ProductPageLayout({ data }: Props) {
             {data.options.map((opt) => (
               <li key={opt.code} className="product-options__item">
                 <span className="product-options__code">{opt.code}</span>
-                <div>
-                  <strong>{opt.label}</strong>
-                  <span> — {opt.description}</span>
-                </div>
+                <strong className="product-options__label">{opt.label}</strong>
+                <span className="product-options__desc">{opt.description}</span>
               </li>
             ))}
           </ul>
