@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { MobileStickyCTA } from '@/components/layout/MobileStickyCTA';
+import { SmoothScroll } from '@/components/layout/SmoothScroll';
 
 export const metadata: Metadata = {
   title: '이건시스템 | Band Sealer 전문 제조기업',
@@ -32,11 +33,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <MobileStickyCTA />
-        <BackToTop />
+        <SmoothScroll>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <MobileStickyCTA />
+          <BackToTop />
+        </SmoothScroll>
       </body>
     </html>
   );
