@@ -1,9 +1,10 @@
 import { PageHero } from '@/components/sections/PageHero';
-import { PROJECTS_PLACEHOLDER } from '@/data/about';
+import { ClientLogos } from '@/components/sections/ClientLogos';
 
 export const metadata = {
   title: '주요 실적 | 이건시스템',
-  description: '이건시스템의 주요 납품 사례를 정리한 페이지입니다.',
+  description:
+    '식품·농축산·화학 등 다양한 산업의 선도 기업들이 이건시스템의 밴드씰러를 선택했습니다.',
 };
 
 export default function ProjectsPage() {
@@ -11,14 +12,10 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="About · Projects"
-        title="주요 실적"
-        description="식품·화학·농축산·의약 등 다양한 산업 현장에 납품된 밴드씰러 사례를 정리하고 있습니다."
+        title="주요 거래처"
+        description="식품·농축산·화학 등 전 산업군의 선도 기업들이 이건시스템의 밴드씰러와 함께하고 있습니다."
       />
-      <section className="container projects-placeholder">
-        <div className="projects-placeholder__card">
-          <p>{PROJECTS_PLACEHOLDER.message}</p>
-        </div>
-      </section>
+      <ClientLogos />
     </>
   );
 }
