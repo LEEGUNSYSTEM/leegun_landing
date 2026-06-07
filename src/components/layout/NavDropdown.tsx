@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 export interface DropdownItem {
   href: string;
@@ -8,14 +8,17 @@ export interface DropdownItem {
 }
 
 interface Props {
+  id: string;
   label: string;
   href: string;            // 부모 클릭 시 이동할 첫 하위 경로
   items: DropdownItem[];
   activePathname: string;
+  openId: string | null;            // 현재 열린 드롭다운 (한 번에 하나)
+  setOpenId: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
-export function NavDropdown({ label, href, items, activePathname }: Props) {
-  const [open, setOpen] = useState(false);
+export function NavDropdown({ id, label, href, items, activePathname, openId, setOpenId }: Props) {
+  const open = openId === id;
   const closeTimer = useRef<number | null>(null);
 
   function handleEnter() {
@@ -23,11 +26,15 @@ export function NavDropdown({ label, href, items, activePathname }: Props) {
       window.clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
-    setOpen(true);
+    // 다른 드롭다운이 열려 있었다면 즉시 교체 → 두 패널이 겹치지 않음
+    setOpenId(id);
   }
 
   function handleLeave() {
-    closeTimer.current = window.setTimeout(() => setOpen(false), 160);
+    closeTimer.current = window.setTimeout(() => {
+      // 발화 시점의 최신 상태를 읽어, 그 사이 다른 탭이 열렸으면 건드리지 않음
+      setOpenId((cur) => (cur === id ? null : cur));
+    }, 160);
   }
 
   const isActive = items.some((i) => activePathname.startsWith(i.href));

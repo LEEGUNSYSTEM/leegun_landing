@@ -209,9 +209,9 @@
 }
 
 .hero-section--photo .hero-title {
-  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--on-ink);
   text-shadow:
@@ -242,6 +242,38 @@
   color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   max-width: 58ch;
+}
+
+/* Rotating tagline — themed to each background slide. Stacked in a single
+   grid cell so the three phrases share the same space and the block height
+   stays fixed (no layout shift as phrases swap). */
+.hero-rotator {
+  display: grid;
+  margin: -4px 0 2px;
+}
+.hero-rotator__item {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+.hero-rotator__item::before {
+  /* HP chevron accent that ties the line to the brand's blue */
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 2px;
+  background: var(--primary-bright);
+  box-shadow: 0 0 10px rgba(39, 71, 138, 0.65);
 }
 
 .hero-section--photo .hero-actions .btn {
@@ -287,8 +319,19 @@
     );
 }
 
+/* Tablet & tall viewports: the full-bleed photo fills the section at any
+   height (object-fit: cover), so the bottom-anchored text sinks far down on a
+   tall/portrait screen, leaving an image-only gap above it. Center the content
+   vertically and cap the section so it can't grow much past the content. */
+@media (max-width: 1200px) {
+  .hero-section--photo {
+    align-items: center;
+    min-height: min(86vh, 760px);
+  }
+}
+
 @media (max-width: 860px) {
-  .hero-section--photo { min-height: 72vh; padding: 104px 0 96px; }
+  .hero-section--photo { min-height: min(74vh, 680px); padding: 104px 0 96px; align-items: center; }
   .hero-section--photo .hero-text { max-width: 100%; gap: 18px; }
   .hero-scrim {
     background:
