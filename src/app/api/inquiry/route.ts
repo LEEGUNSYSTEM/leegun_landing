@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { createHash } from 'node:crypto';
 import { FieldValue } from 'firebase-admin/firestore';
 import { inquirySchema, type InquiryInput } from '@/lib/inquiry-schema';
@@ -18,7 +18,7 @@ async function saveInquiry(data: InquiryInput, req: Request) {
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     req.headers.get('x-real-ip') ||
     null;
-  await db.collection('inquiries').add({
+  return db.collection('inquiries').add({
     company: data.company,
     contactName: data.contactName,
     email: data.email,
@@ -29,7 +29,7 @@ async function saveInquiry(data: InquiryInput, req: Request) {
     createdAt: FieldValue.serverTimestamp(),
     userAgent: req.headers.get('user-agent') || null,
     ipHash: hashIp(ip),
-    emailSent: true,
+    emailSent: false,
   });
 }
 
@@ -52,17 +52,35 @@ export async function POST(req: Request) {
 
   const dbEnabled = process.env.ENABLE_DB_SAVE !== 'false';
 
-  const tasks: Promise<unknown>[] = [sendInquiryEmail(parsed.data)];
-  if (dbEnabled) tasks.push(saveInquiry(parsed.data, req));
+  // DB 저장이 핵심: 먼저 저장해 데이터를 확보한 뒤 즉시 응답하고,
+  // 메일 발송(느림)은 응답 후 백그라운드(after)로 돌려 사용자를 기다리게 하지 않는다.
+  if (dbEnabled) {
+    let docRef;
+    try {
+      docRef = await saveInquiry(parsed.data, req);
+    } catch (err) {
+      console.error('[inquiry] db_failed', err);
+      return NextResponse.json({ error: 'save_failed' }, { status: 500 });
+    }
 
-  const [emailResult, dbResult] = await Promise.allSettled(tasks);
+    after(async () => {
+      try {
+        await sendInquiryEmail(parsed.data);
+        await docRef.update({ emailSent: true });
+      } catch (err) {
+        console.error('[inquiry] email_failed', err);
+      }
+    });
 
-  if (emailResult.status === 'rejected') {
-    console.error('[inquiry] email_failed', emailResult.reason);
-    return NextResponse.json({ error: 'send_failed' }, { status: 500 });
+    return NextResponse.json({ ok: true });
   }
-  if (dbResult && dbResult.status === 'rejected') {
-    console.error('[inquiry] db_failed', dbResult.reason);
+
+  // DB 저장이 꺼져 있으면 메일이 유일한 전달 경로이므로 동기로 보내 결과를 확인한다.
+  try {
+    await sendInquiryEmail(parsed.data);
+  } catch (err) {
+    console.error('[inquiry] email_failed', err);
+    return NextResponse.json({ error: 'send_failed' }, { status: 500 });
   }
   return NextResponse.json({ ok: true });
 }
