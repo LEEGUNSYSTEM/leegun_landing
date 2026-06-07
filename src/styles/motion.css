@@ -63,6 +63,21 @@
 .hero-stats       { animation: fadeUp 700ms ease 320ms both; }
 .hero-scroll-hint { animation: fadeUp 700ms ease 400ms both; }
 
+/* Hero rotating tagline — crossfades through 3 phrases in lockstep with the
+   slideshow (same 18s loop, 6s per phrase). Stacked in one grid cell so the
+   block sizes to the tallest phrase and never shifts layout. */
+@keyframes heroRotate {
+  0%      { opacity: 0; transform: translateY(8px); }
+  3%      { opacity: 1; transform: translateY(0); }    /* fade in */
+  30%     { opacity: 1; transform: translateY(0); }    /* hold */
+  33.33%  { opacity: 0; transform: translateY(-8px); } /* fade out */
+  100%    { opacity: 0; transform: translateY(-8px); } /* wait off */
+}
+.hero-rotator__item { animation: heroRotate 18s cubic-bezier(.4, 0, .2, 1) infinite both; }
+.hero-rotator__item:nth-child(1) { animation-delay: 0s; }
+.hero-rotator__item:nth-child(2) { animation-delay: -6s; }
+.hero-rotator__item:nth-child(3) { animation-delay: -12s; }
+
 /* Ambient conveyor — barely-perceptible motion on hero base */
 .hero-section::after { animation: conveyorSlide 1.6s linear infinite; }
 
@@ -95,6 +110,9 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  /* No rotation — show only the first tagline, hide the rest */
+  .hero-rotator__item { opacity: 0; transform: none; }
+  .hero-rotator__item:first-child { opacity: 1; }
 }
 
 .hidden { display: none !important; }
