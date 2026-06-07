@@ -22,6 +22,7 @@ const PRODUCT_ITEMS: DropdownItem[] = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null); // 한 번에 하나의 드롭다운만
   const pathname = usePathname() || '/';
   const isHome = pathname === '/';
 
@@ -54,16 +55,22 @@ export function Header() {
         <nav id="main-nav" className="main-nav" aria-label="주 메뉴">
           <ul className="nav-list">
             <NavDropdown
+              id="about"
               label="기업 소개"
               href="/about/company"
               items={ABOUT_ITEMS}
               activePathname={pathname}
+              openId={openId}
+              setOpenId={setOpenId}
             />
             <NavDropdown
+              id="products"
               label="제품 안내"
               href="/products/horizontal"
               items={PRODUCT_ITEMS}
               activePathname={pathname}
+              openId={openId}
+              setOpenId={setOpenId}
             />
             <li>
               <Link
