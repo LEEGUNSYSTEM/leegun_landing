@@ -242,7 +242,7 @@ export function ProductDropdown({
         className="pd__panel"
         hidden={!open}
       >
-        <div className="pd__panel-inner">
+        <div className="pd__panel-inner" data-lenis-prevent>
           {PRODUCT_GROUPS.map((group) => (
             <div className="pd__group" key={group.label}>
               <div className="pd__group-head">
