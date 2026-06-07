@@ -7,9 +7,9 @@ interface Slide {
 }
 
 const SLIDES: Slide[] = [
-  { src: '/mainimage1.webp', alt: '이건시스템 밴드씰러 생산 라인', label: 'Band Sealer Line' },
+  { src: '/mainimage3.webp', alt: '이건시스템 밴드씰러 생산 라인', label: 'Band Sealer Line' },
   { src: '/company.webp',    alt: '이건시스템 본사 전경',          label: 'Headquarters' },
-  { src: '/mainimage2.webp', alt: '이건시스템 포장 기계 작업 현장', label: 'Production Floor' },
+  { src: '/mainimage4.webp', alt: '이건시스템 포장 기계 작업 현장', label: 'Production Floor' },
 ];
 
 interface Props {
