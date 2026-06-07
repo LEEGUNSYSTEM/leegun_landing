@@ -8,7 +8,7 @@ export function Footer() {
         <div className="footer-inner">
           <div className="footer-brand">
             <Image
-              src="/leegunLogo2-trim.png"
+              src="/leegunLogo2-trim.webp"
               alt="LEEGUN SYSTEM"
               width={979}
               height={542}

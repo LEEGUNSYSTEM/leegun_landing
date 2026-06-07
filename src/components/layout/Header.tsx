@@ -42,7 +42,7 @@ export function Header() {
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label="이건시스템 홈">
           <Image
-            src="/leegunLogo2-trim.png"
+            src="/leegunLogo2-trim.webp"
             alt="LEEGUN SYSTEM"
             width={979}
             height={542}
