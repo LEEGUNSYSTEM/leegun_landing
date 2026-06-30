@@ -2,7 +2,7 @@ import { PageHero } from '@/components/sections/PageHero';
 import { InlineCTA } from '@/components/ui/InlineCTA';
 
 const FEATURES = [
-  { title: '히터 반영구 내구성 보증', desc: '히터 유닛 수명을 보장합니다. 잦은 교체 비용과 라인 다운타임을 줄입니다.' },
+  { title: '히터의 내구성', desc: '잦은 교체 비용과 라인 다운타임을 줄입니다.' },
   { title: '특수 롤러 분진 대응', desc: '먼지가 많은 작업 환경에서도 특수 롤러가 필름을 균일하게 압착해 강력한 밀봉을 만듭니다.' },
   { title: '컨베이어 자유 조정', desc: '컨베이어 높이와 각도를 자유롭게 조절합니다. 거셋백·레토르트 파우치 등 다양한 포장 형태에 대응합니다.' },
   { title: 'SUS304 스테인리스', desc: '식품·화학 등 위생이 중요한 산업에서 요구하는 SUS304 재질을 적용해 부식에 강하고 청결합니다.' },
