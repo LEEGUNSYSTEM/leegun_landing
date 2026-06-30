@@ -3,7 +3,7 @@ export const CONTACT_INFO = {
   companyEn: 'Leegun System Co., Ltd.',
   tel: '032-584-9904',
   telDisplay: '(032) 584-9904',
-  web: 'http://www.leegun.com',
+  web: 'http://www.leegun.co.kr',
   hours: '평일 08:00 – 17:00 (GMT +9)',
   closedNote: '토·일·공휴일 휴무',
 } as const;
