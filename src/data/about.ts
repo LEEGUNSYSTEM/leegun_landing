@@ -39,7 +39,7 @@ export const PROJECTS_PLACEHOLDER = {
 /* === Major accounts (주요 거래처) — logo wall grouped by industry ===
    파일은 public/clientLogo/ 아래. file 값은 실제 파일명과 1:1 일치해야 함. */
 export const CLIENT_STATS = [
-  { value: '30+', label: '주요 거래처' },
+  { value: '100+', label: '주요 거래처' },
   { value: '전 산업', label: '식품 · 농축산 · 화학' },
   { value: '전국', label: '납품 네트워크' },
 ] as const;

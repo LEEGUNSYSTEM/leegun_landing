@@ -1,19 +1,20 @@
+import Image from 'next/image';
 import { PageHero } from '@/components/sections/PageHero';
 import { InlineCTA } from '@/components/ui/InlineCTA';
 
 const APPS = [
-  { title: '식품 포장', desc: '쌀, 사료, 냉동식품, 레토르트 식품 등 위생이 요구되는 식품 포장에 최적화된 설계.', tags: ['레토르트 파우치', '거셋백', '스탠드업 파우치'] },
-  { title: '화학·산업재', desc: '분진이 많은 환경에서도 완벽한 실링. 화학물질, 파우더 등 산업재 포장에 안정적입니다.', tags: ['파우더 포장', '화학제품', '분진 환경 대응'] },
-  { title: '농축산물', desc: '쌀, 사료, 농업용 자재 등 20kg 대용량 포장까지 처리 가능한 견고한 시스템.', tags: ['쌀 포장', '사료 포장', '대용량 20kg'] },
-  { title: '의약·위생용품', desc: '청결하고 균일한 실링으로 의약품, 위생용품 등 고청결 요구 포장 분야에 적합합니다.', tags: ['의약품', '위생용품', 'SUS304 재질'] },
+  { title: '식품 포장', img: '식품 포장.png', desc: '쌀, 사료, 냉동식품, 레토르트 식품 등 위생이 요구되는 식품 포장에 최적화된 설계.', tags: ['레토르트 파우치', '거셋백', '스탠드업 파우치'] },
+  { title: '화학·산업재', img: '화학산업재.png', desc: '분진이 많은 환경에서도 완벽한 실링. 화학물질, 파우더 등 산업재 포장에 안정적입니다.', tags: ['파우더 포장', '화학제품', '분진 환경 대응'] },
+  { title: '농축산물', img: '농축산물.png', desc: '쌀, 사료, 농업용 자재 등 20kg 대용량 포장까지 처리 가능한 견고한 시스템.', tags: ['쌀 포장', '사료 포장', '대용량 20kg'] },
+  { title: '의약·위생용품', img: '의약 위생용품.png', desc: '청결하고 균일한 실링으로 의약품, 위생용품 등 고청결 요구 포장 분야에 적합합니다.', tags: ['의약품', '위생용품', 'SUS304 재질'] },
 ];
 
 const PACK_TYPES = [
-  { ko: '거셋백', en: 'Gusset Bag' },
-  { ko: '레토르트 파우치', en: 'Retort Pouch' },
-  { ko: '스탠드업 파우치', en: 'Stand-up Pouch' },
-  { ko: '일반 필름백', en: 'Film Bag' },
-  { ko: '복합 필름', en: 'Laminated Film' },
+  { ko: '거셋백', en: 'Gusset Bag', img: '거셋백.png' },
+  { ko: '레토르트 파우치', en: 'Retort Pouch', img: '레토르트.png' },
+  { ko: '스탠드업 파우치', en: 'Stand-up Pouch', img: '스탠드업 파우치.png' },
+  { ko: '일반 필름백', en: 'Film Bag', img: '일반 필름백.png' },
+  { ko: '복합 필름', en: 'Laminated Film', img: '복합필름.png' },
 ];
 
 export const metadata = {
@@ -33,6 +34,15 @@ export default function ApplicationsPage() {
         <div className="applications-grid">
           {APPS.map((a, i) => (
             <article key={a.title} className="app-card">
+              <div className="app-photo">
+                <Image
+                  src={`/applicationsLogo/${a.img}`}
+                  alt={`${a.title} 이미지`}
+                  fill
+                  sizes="(max-width: 540px) 90vw, (max-width: 1024px) 45vw, 300px"
+                  className="app-photo__img"
+                />
+              </div>
               <div className="app-index">{String(i + 1).padStart(2, '0')}</div>
               <h3>{a.title}</h3>
               <p>{a.desc}</p>
@@ -48,6 +58,15 @@ export default function ApplicationsPage() {
           <div className="packaging-grid">
             {PACK_TYPES.map((p) => (
               <div key={p.ko} className="pack-type">
+                <div className="pack-photo">
+                  <Image
+                    src={`/applicationsLogo/${p.img}`}
+                    alt={`${p.ko} 이미지`}
+                    fill
+                    sizes="(max-width: 540px) 45vw, (max-width: 900px) 30vw, 180px"
+                    className="pack-photo__img"
+                  />
+                </div>
                 <span className="pack-ko">{p.ko}</span>
                 <span className="pack-en">{p.en}</span>
               </div>

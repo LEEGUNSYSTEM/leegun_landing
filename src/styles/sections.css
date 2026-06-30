@@ -357,6 +357,19 @@
   box-shadow: 0 6px 18px rgba(26,26,26,0.10);
 }
 
+.app-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--cloud);
+  margin-bottom: var(--space-lg);
+}
+.app-photo__img {
+  object-fit: cover;
+}
+
 .app-index {
   font-family: var(--font-sans);
   font-size: var(--fs-caption-md);
@@ -448,6 +461,19 @@
   transition: background var(--transition);
 }
 .pack-type:hover { background: var(--primary-soft); }
+
+.pack-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper);
+  margin-bottom: var(--space-sm);
+}
+.pack-photo__img {
+  object-fit: cover;
+}
 
 .pack-type i { display: none; }
 

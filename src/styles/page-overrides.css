@@ -81,6 +81,22 @@
   width: 10px; height: 1px;
   background: var(--primary);
 }
+.product-model__features a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.product-model__features a::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 0.85em;
+}
+.product-model__features a:hover { opacity: 0.7; }
 @media (max-width: 860px) {
   .product-model__body { grid-template-columns: 1fr; gap: 32px; }
   .product-model__visual { padding-right: 0; }
