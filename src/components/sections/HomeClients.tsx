@@ -5,7 +5,9 @@ import { CLIENT_GROUPS, CLIENT_STATS } from '@/data/about';
 
 /* 홈 신뢰 지표 — 지표 밴드 + 대표 로고 한 줄. 전체 거래처 월은 프로젝트 페이지에. */
 
-const FEATURED_LOGOS = CLIENT_GROUPS.flatMap((g) => g.items).slice(0, 8);
+const FEATURED_LOGOS = CLIENT_GROUPS.flatMap(
+  (g): readonly { name: string; file: string }[] => g.items,
+).slice(0, 8);
 
 export function HomeClients() {
   return (
