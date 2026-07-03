@@ -13,6 +13,11 @@
   --primary-soft:   #cdd5e6;
   --on-primary:     #ffffff;
 
+  /* Bright electric accent — dark-photo hero surfaces only (highlight bar,
+     dots, ticks, conveyor). Buttons and body accents stay on --primary. */
+  --electric:       #4d8dff;
+  --electric-glow:  rgba(77, 141, 255, 0.55);
+
   /* --- Surface --- */
   --canvas:         #ffffff;
   --paper:          #ffffff;

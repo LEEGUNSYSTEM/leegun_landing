@@ -55,11 +55,8 @@
   to   { background-position-x: 22px; }
 }
 
-/* Hero entrance stagger */
-.hero-meta        { animation: fadeUp 600ms ease both; }
-.hero-title       { animation: fadeUp 700ms ease 80ms both; }
-.hero-subtitle    { animation: fadeUp 700ms ease 160ms both; }
-.hero-actions     { animation: fadeUp 700ms ease 240ms both; }
+/* Hero entrance stagger — text blocks now animate via Framer Motion
+   (HeroReveal); CSS keeps only the elements outside that wrapper. */
 .hero-stats       { animation: fadeUp 700ms ease 320ms both; }
 .hero-scroll-hint { animation: fadeUp 700ms ease 400ms both; }
 

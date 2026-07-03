@@ -20,9 +20,10 @@
   height: 6px;
   background-image: repeating-linear-gradient(
     to right,
-    var(--primary) 0 14px,
+    var(--electric) 0 14px,
     transparent 14px 22px
   );
+  opacity: 0.72;
   z-index: 2;
 }
 
@@ -161,12 +162,12 @@
   font-weight: 600;
   letter-spacing: var(--track-button);
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.78);
   z-index: 3;
 }
 .hero-scroll-hint::after {
   content: '';
   width: 60px;
   height: 1px;
-  background: rgba(255,255,255,0.4);
+  background: linear-gradient(to right, var(--electric), rgba(255,255,255,0.25));
 }
