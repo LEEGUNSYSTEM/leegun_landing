@@ -79,7 +79,7 @@
   font-weight: 700;
   font-size: var(--fs-caption-md);
   letter-spacing: var(--track-button);
-  color: var(--primary-bright);
+  color: var(--electric);
 }
 .hero-slide__name {
   font-family: var(--font-sans);
@@ -124,11 +124,11 @@
 }
 
 @keyframes heroTickCycle {
-  0%   { background: var(--primary-bright); width: 28px; }
-  30%  { background: var(--primary-bright); width: 28px; }
+  0%   { background: var(--electric); width: 28px; }
+  30%  { background: var(--electric); width: 28px; }
   34%  { background: rgba(255, 255, 255, 0.35); width: 18px; }
   96%  { background: rgba(255, 255, 255, 0.35); width: 18px; }
-  100% { background: var(--primary-bright); width: 28px; }
+  100% { background: var(--electric); width: 28px; }
 }
 
 /* Reduced motion: no sliding — just hold the first slide in view. */
@@ -156,6 +156,21 @@
   /* Hide the inner conveyor strip — hero-section::after already provides it */
   display: none;
 }
+.hero-slideshow--bleed .hero-slide__img {
+  /* Unify the three photos toward one tonal range before the navy wash */
+  filter: saturate(0.72) contrast(1.06) brightness(0.94);
+}
+.hero-slideshow--bleed .hero-slideshow__stack::after {
+  /* Navy duotone wash — keeps every slide on brand and text contrast even */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary-deep);
+  mix-blend-mode: color;
+  opacity: 0.38;
+  z-index: 1;
+  pointer-events: none;
+}
 .hero-slideshow--bleed .hero-slide::before {
   /* Soften the per-slide bottom scrim — the section-level scrim handles legibility */
   background: linear-gradient(
@@ -167,8 +182,10 @@
   height: 35%;
 }
 .hero-slideshow--bleed .hero-slide__label {
-  left: max(var(--gutter), 32px);
-  bottom: 88px;
+  /* Right-aligned above the tick indicator, clear of the CTA column */
+  left: auto;
+  right: max(var(--gutter), 32px);
+  bottom: 68px;
 }
 .hero-slideshow--bleed .hero-slideshow__ticks {
   right: max(var(--gutter), 32px);
@@ -183,7 +200,11 @@
    ============================================================ */
 .hero-section--photo {
   min-height: 92vh;
-  padding: 160px 0 120px;
+  /* Center the text column vertically — bottom-anchoring leaves a large
+     empty band above the headline on tall monitors (27"+). Extra top
+     padding keeps optical center clear of the fixed header. */
+  align-items: center;
+  padding: 150px 0 110px;
   background: var(--ink-deep);
   isolation: isolate;
 }
@@ -204,8 +225,8 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 .hero-section--photo .hero-meta .dot {
-  background: var(--primary-bright);
-  box-shadow: 0 0 12px rgba(39, 71, 138, 0.65);
+  background: var(--electric);
+  box-shadow: 0 0 12px var(--electric-glow);
 }
 
 .hero-section--photo .hero-title {
@@ -230,10 +251,10 @@
   position: absolute;
   left: 0; right: 0; bottom: 0.04em;
   height: 0.18em;
-  background: var(--primary-bright);
+  background: var(--electric);
   z-index: -1;
   transform: skewX(-6deg);
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
 .hero-section--photo .hero-subtitle {
@@ -272,8 +293,8 @@
   flex: none;
   width: 18px;
   height: 2px;
-  background: var(--primary-bright);
-  box-shadow: 0 0 10px rgba(39, 71, 138, 0.65);
+  background: var(--electric);
+  box-shadow: 0 0 10px var(--electric-glow);
 }
 
 .hero-section--photo .hero-actions .btn {
@@ -343,7 +364,9 @@
         rgba(10, 12, 24, 0.85) 100%
       );
   }
-  .hero-section--photo .hero-meta { font-size: 0.72rem; gap: 12px; flex-wrap: wrap; }
+  .hero-section--photo .hero-meta { font-size: 0.72rem; gap: 12px; flex-wrap: wrap; row-gap: 6px; }
+  .hero-section--photo .hero-meta .dot { display: none; }
+  .hero-section--photo .hero-meta .hero-meta__tag { flex-basis: 100%; white-space: normal; }
   .hero-section--photo .hero-title {
     font-size: clamp(1.75rem, 7vw, 2.4rem);
     line-height: 1.3;
@@ -359,7 +382,7 @@
     transform: scale(1);
     animation: none;
   }
-  .hero-slideshow--bleed .hero-slide__label { bottom: 108px; }
+  .hero-slideshow--bleed .hero-slide__label { display: none; }
 }
 
 /* ============================================================

@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ko_KR',
   },
+  verification: {
+    other: {
+      'naver-site-verification': 'a8c3595f956d5da6032bcdd7c7b6555835eb71fd',
+    },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

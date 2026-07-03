@@ -1,0 +1,168 @@
+/* ============================================================
+   HOME SECTIONS — product lineup, applications strip, clients
+   Landing-only compositions reusing the HP soft-card language.
+   ============================================================ */
+
+/* ---- 01 Product lineup ---- */
+.home-products__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xxl);
+}
+
+.home-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  border: var(--rule) solid var(--hairline);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  padding-bottom: var(--space-lg);
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.home-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--primary-soft);
+}
+
+.home-product-card__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--cloud);
+  margin-bottom: var(--space-xs);
+}
+.home-product-card__img {
+  object-fit: contain;
+  padding: 18px;
+}
+
+.home-product-card__eyebrow {
+  padding: 0 var(--space-lg);
+  font-size: var(--fs-caption-sm);
+  font-weight: 600;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.home-product-card__name {
+  padding: 0 var(--space-lg);
+  font-size: var(--fs-display-xs);
+  font-weight: 700;
+  letter-spacing: var(--track-heading);
+  margin: 0;
+}
+.home-product-card__desc {
+  padding: 0 var(--space-lg);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--charcoal);
+  margin: 0;
+  flex: 1;
+}
+.home-product-card__more {
+  padding: 0 var(--space-lg);
+  font-size: var(--fs-button-md);
+  font-weight: 700;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+.home-product-card:hover .home-product-card__more {
+  color: var(--primary-bright);
+}
+
+/* ---- 02 Applications strip ---- */
+.home-apps {
+  background: var(--cloud);
+}
+.home-apps__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xxl);
+}
+
+.home-app-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: var(--rule) solid var(--hairline);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.home-app-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+}
+
+.home-app-tile__photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--fog);
+}
+.home-app-tile__img {
+  object-fit: cover;
+  transition: transform 400ms cubic-bezier(.2,.6,.2,1);
+}
+.home-app-tile:hover .home-app-tile__img {
+  transform: scale(1.04);
+}
+
+.home-app-tile__body {
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.home-app-tile__body h3 {
+  font-size: var(--fs-card-title);
+  font-weight: 700;
+  margin: 0;
+}
+.home-app-tile__body p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+.home-apps__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-xxl);
+}
+
+/* ---- 03 Clients (compact) ---- */
+.home-clients__grid {
+  margin-top: var(--space-xxl);
+  /* 8개 로고가 항상 2×4로 떨어지도록 고정 (auto-fill이 만드는 7+1 고아 방지) */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.home-clients__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-xxl);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .home-products__grid,
+  .home-apps__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .home-products__grid,
+  .home-apps__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
