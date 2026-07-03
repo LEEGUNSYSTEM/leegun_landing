@@ -200,7 +200,11 @@
    ============================================================ */
 .hero-section--photo {
   min-height: 92vh;
-  padding: 160px 0 120px;
+  /* Center the text column vertically — bottom-anchoring leaves a large
+     empty band above the headline on tall monitors (27"+). Extra top
+     padding keeps optical center clear of the fixed header. */
+  align-items: center;
+  padding: 150px 0 110px;
   background: var(--ink-deep);
   isolation: isolate;
 }
