@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type FocusEvent as ReactFocusEvent } from 'react';
+import { CATEGORIES, type ProductCategory } from '@/data/products';
 
 export interface ProductOption {
   value: string;
@@ -13,47 +14,25 @@ export interface ProductOptionGroup {
   items: ProductOption[];
 }
 
+/** 제품 모델이 아닌 문의 유형 — 카테고리 뒤에 덧붙는 항목들 */
+const EXTRA_ITEMS: Partial<Record<ProductCategory, ProductOption[]>> = {
+  etc: [{ value: '계량기', label: '계량기' }],
+};
+
+/** 드롭다운 그룹은 src/data/products.ts 의 CATEGORIES 에서 파생 — 모델 추가 시 한 곳만 수정 */
 export const PRODUCT_GROUPS: ProductOptionGroup[] = [
-  {
-    label: '수평형',
-    labelEn: 'Horizontal',
+  ...CATEGORIES.map((c) => ({
+    label: c.groupLabel,
+    labelEn: c.groupLabelEn,
     items: [
-      { value: 'HB-104', label: 'HB-104' },
-      { value: 'HB-102', label: 'HB-102', caption: '탈기모터' },
+      ...c.models.map((m) => ({
+        value: m.dropdownLabel ?? m.code,
+        label: m.dropdownLabel ?? m.code,
+        caption: m.dropdownCaption,
+      })),
+      ...(EXTRA_ITEMS[c.category] ?? []),
     ],
-  },
-  {
-    label: '수직형',
-    labelEn: 'Vertical',
-    items: [
-      { value: 'HB-104V', label: 'HB-104V' },
-    ],
-  },
-  {
-    label: '중량물용',
-    labelEn: 'Heavy Duty',
-    items: [
-      { value: 'HB-104-20K', label: 'HB-104-20K' },
-      { value: 'HB-3620A', label: 'HB-3620A' },
-    ],
-  },
-  {
-    label: '진공포장',
-    labelEn: 'Vacuum',
-    items: [
-      { value: 'M-22', label: 'M-22'},
-      { value: 'M-33', label: 'M-33'},
-      { value: 'M-430', label: 'M-430', caption: '벨트식' },
-    ],
-  },
-  {
-    label: '기타',
-    labelEn: 'Etc',
-    items: [
-      { value: '컨베이어', label: '컨베이어' },
-      { value: '계량기', label: '계량기' },
-    ],
-  },
+  })),
   {
     label: '일반 문의',
     labelEn: 'General',
@@ -63,9 +42,12 @@ export const PRODUCT_GROUPS: ProductOptionGroup[] = [
   },
 ];
 
-const MODEL_ALIASES: Record<string, string> = {
-  CONVEYOR: '컨베이어',
-};
+/** dropdownLabel 이 code 와 다른 모델의 code → 드롭다운 값 매핑 (예: CONVEYOR → 컨베이어) */
+const MODEL_ALIASES: Record<string, string> = Object.fromEntries(
+  CATEGORIES.flatMap((c) => c.models)
+    .filter((m) => m.dropdownLabel && m.dropdownLabel !== m.code)
+    .map((m) => [m.code, m.dropdownLabel as string]),
+);
 
 export function normalizeModelValue(input: string | undefined | null): string | undefined {
   if (!input) return undefined;

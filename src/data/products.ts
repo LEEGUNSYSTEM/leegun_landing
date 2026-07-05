@@ -25,19 +25,25 @@ export interface ProductModel {
   imageCaption?: string;
   features: string[];
   applications?: string[];
+  /** 문의 폼 드롭다운 표기·저장 값 (기본: code) */
+  dropdownLabel?: string;
+  /** 문의 폼 드롭다운 보조 설명 */
+  dropdownCaption?: string;
 }
 
 export interface CategoryContent {
   category: ProductCategory;
   slug: string;
   navLabel: string;
+  /** 문의 폼 드롭다운 그룹명 */
+  groupLabel: string;
+  groupLabelEn: string;
   pageTitle: string;
   eyebrow: string;
   intro: string;
   models: ProductModel[];
   options: ProductOption[];
   specs?: SpecTable;
-  globalNote?: string[];
 }
 
 // 카테고리별 콘텐츠 ---------------------------------------------------------
@@ -46,6 +52,8 @@ const horizontal: CategoryContent = {
   category: 'horizontal',
   slug: 'horizontal',
   navLabel: '밴드실러 (수평형)',
+  groupLabel: '수평형',
+  groupLabelEn: 'Horizontal',
   pageTitle: '수평형 밴드실러 — HB 시리즈',
   eyebrow: '01 / Horizontal Band Sealer',
   intro: '거셋백·레토르트 파우치·일반 필름백까지. 다양한 열가소성 필름을 안정적으로 실링하는 표준 수평형 밴드실러 라인업입니다.',
@@ -69,6 +77,7 @@ const horizontal: CategoryContent = {
       code: 'HB-102',
       name: '탈기모터 장착 모델',
       category: 'horizontal',
+      dropdownCaption: '탈기모터',
       representativeImageCode: 'HB-102-SUS',
       imageCaption: 'HB-102 SUS 사양 적용 이미지',
       features: [
@@ -118,6 +127,8 @@ const vertical: CategoryContent = {
   category: 'vertical',
   slug: 'vertical',
   navLabel: '밴드실러 (수직형)',
+  groupLabel: '수직형',
+  groupLabelEn: 'Vertical',
   pageTitle: '수직형 밴드실러 — HB-V 시리즈',
   eyebrow: '02 / Vertical Band Sealer',
   intro: '액체·분체처럼 쏟아지기 쉬운 내용물 포장에 최적화된 수직형 밴드실러. 스탠드업 파우치 포장과 최대 5kg 중량 포장에 효과적입니다.',
@@ -171,6 +182,8 @@ const heavy: CategoryContent = {
   category: 'heavy',
   slug: 'heavy',
   navLabel: '밴드실러 (중포장형)',
+  groupLabel: '중량물용',
+  groupLabelEn: 'Heavy Duty',
   pageTitle: '중포장형 밴드실러 — HB 시리즈',
   eyebrow: '03 / Heavy-Duty Band Sealer',
   intro: '10kg~대용량 중량물 포장에 특화. SUS304 적용으로 가혹한 작업 환경에서도 안정적이며 비료·곡물·화학제품·광물 포장에 적합합니다.',
@@ -236,6 +249,8 @@ const vacuum: CategoryContent = {
   category: 'vacuum',
   slug: 'vacuum',
   navLabel: '진공 포장',
+  groupLabel: '진공포장',
+  groupLabelEn: 'Vacuum',
   pageTitle: '진공 포장기 — M 시리즈',
   eyebrow: '04 / Vacuum Packaging',
   intro: 'M-22, M-23 모델은 복식 챔버 구조로 설계되어 높은 작업 효율을 제공하며, SUS304 적용으로 내구성과 위생성을 더욱 강화했습니다.\n\nM-430 모델은 자동 벨트식 진공포장기로, M-22, M-23 모델보다 한층 편안한 작업환경을 제공하고 액체 및 유동성 제품 포장에도 효과적으로 사용할 수 있습니다.',
@@ -271,6 +286,7 @@ const vacuum: CategoryContent = {
       code: 'M-430',
       name: '벨트식 진공포장기',
       category: 'vacuum',
+      dropdownCaption: '벨트식',
       representativeImageCode: 'M-430',
       features: [
         '상부 진공챔버·프레임·스탠드 등 주요 부위 SUS304 제작',
@@ -308,6 +324,8 @@ const etc: CategoryContent = {
   category: 'etc',
   slug: 'etc',
   navLabel: '기타',
+  groupLabel: '기타',
+  groupLabelEn: 'Etc',
   pageTitle: '컨베이어 및 부속 장비',
   eyebrow: '05 / Etc',
   intro: '포장 라인 구성에 맞춰 선택 가능한 컨베이어와 부속 장비입니다.',
@@ -316,6 +334,7 @@ const etc: CategoryContent = {
       code: 'CONVEYOR',
       name: '컨베이어',
       category: 'etc',
+      dropdownLabel: '컨베이어',
       representativeImageCode: 'CONVEYOR',
       imageCaption: '컨베이어 3.5M 적용 이미지',
       features: [
@@ -336,8 +355,4 @@ export const CATEGORIES: CategoryContent[] = [horizontal, vertical, heavy, vacuu
 
 export function getCategoryBySlug(slug: string): CategoryContent | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
-}
-
-export function getAllModels(): ProductModel[] {
-  return CATEGORIES.flatMap((c) => c.models);
 }
