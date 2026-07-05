@@ -1,5 +1,22 @@
 import type { Metadata } from 'next';
+import { Manrope, IBM_Plex_Sans_KR } from 'next/font/google';
 import './globals.css';
+
+// next/font 셀프호스팅 — 외부 폰트 CSS 요청(렌더 블로킹) 제거
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const plexSansKr = IBM_Plex_Sans_KR({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plex-kr',
+  display: 'swap',
+  preload: false, // 한글 서브셋은 unicode-range 분할 로드에 맡긴다
+});
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
@@ -28,15 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="ko" className={`${manrope.variable} ${plexSansKr.variable}`}>
       <body>
         <ConditionalChrome
           header={<Header />}

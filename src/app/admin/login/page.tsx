@@ -6,7 +6,12 @@ import { useRouter, useSearchParams } from 'next/navigation';
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params?.get('next') || '/admin/inquiries';
+  // 내부 경로만 허용 — 외부 URL·'//host' 형태로의 오픈 리다이렉트 차단
+  const rawNext = params?.get('next');
+  const next =
+    rawNext && rawNext.startsWith('/') && !rawNext.startsWith('//')
+      ? rawNext
+      : '/admin/inquiries';
 
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);

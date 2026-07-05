@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { DropdownItem } from './NavDropdown';
 
 interface Props {
@@ -12,6 +13,17 @@ export function MobileNav({ aboutItems, productItems }: Props) {
   const [open, setOpen] = useState(false);
   const [aboutExpanded, setAboutExpanded] = useState(false);
   const [productExpanded, setProductExpanded] = useState(false);
+  const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  // 로고 클릭·뒤로가기 등 메뉴 링크 밖에서 라우트가 바뀌어도 메뉴를 닫는다.
+  // (Header는 루트 레이아웃에 상주하므로 상태가 페이지를 넘어 유지됨)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+    setAboutExpanded(false);
+    setProductExpanded(false);
+  }
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';

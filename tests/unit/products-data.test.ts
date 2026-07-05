@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CATEGORIES, getCategoryBySlug, getAllModels } from '@/data/products';
+import { CATEGORIES, getCategoryBySlug } from '@/data/products';
 
 describe('products data', () => {
   it('exposes 5 categories', () => {
@@ -19,10 +19,10 @@ describe('products data', () => {
     expect(getCategoryBySlug('unknown')).toBeUndefined();
   });
 
-  it('flattens all models across categories', () => {
-    const models = getAllModels();
-    expect(models.length).toBeGreaterThan(5);
-    expect(models.every((m) => 'code' in m && 'category' in m)).toBe(true);
+  it('every category carries dropdown group labels', () => {
+    expect(CATEGORIES.every((c) => c.groupLabel.length > 0 && c.groupLabelEn.length > 0)).toBe(
+      true
+    );
   });
 
   it('each horizontal model has features', () => {

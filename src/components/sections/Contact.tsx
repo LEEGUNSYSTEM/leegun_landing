@@ -1,10 +1,8 @@
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ContactForm } from '@/components/ui/ContactForm';
-import { CONTACT_INFO } from '@/data/contact';
+import { ContactInfoCard } from '@/components/ui/ContactInfoCard';
 
 export function Contact() {
-  const telHref = `tel:${CONTACT_INFO.tel.replace(/-/g, '')}`;
-
   return (
     <section id="contact" className="contact-section section">
       <div className="container">
@@ -17,40 +15,7 @@ export function Contact() {
         <div className="contact-layout">
           <ContactForm />
           <aside className="contact-info">
-            <div className="info-card">
-              <h3>{CONTACT_INFO.company}</h3>
-              <p className="info-subtitle">{CONTACT_INFO.companyEn}</p>
-              <ul className="info-list">
-                <li>
-                  <div>
-                    <strong>Tel.</strong>
-                    <a href={telHref}>{CONTACT_INFO.telDisplay}</a>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <strong>Web.</strong>
-                    <a href={CONTACT_INFO.web} target="_blank" rel="noopener">
-                      {CONTACT_INFO.web.replace(/^https?:\/\//, '')}
-                    </a>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <strong>Hours.</strong>
-                    <span>
-                      {CONTACT_INFO.hours}
-                      <em className="info-meta">{CONTACT_INFO.closedNote}</em>
-                    </span>
-                  </div>
-                </li>
-              </ul>
-              <div className="info-cta">
-                <a href={telHref} className="btn btn-phone btn-arrow">
-                  전화 상담
-                </a>
-              </div>
-            </div>
+            <ContactInfoCard />
             <div className="info-card catalog-card">
               <h4>제품 카탈로그</h4>
               <p>전 모델 사양·옵션·치수 도면이 정리된 공식 카탈로그를 요청하실 수 있습니다.</p>
