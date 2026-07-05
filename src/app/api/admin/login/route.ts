@@ -1,10 +1,28 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { ADMIN_COOKIE, ADMIN_SESSION_MAX_AGE } from '@/lib/admin-auth';
+import { getClientIp, rateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
+/** 길이 차이·내용 차이 모두 상수 시간에 비교 (해시로 길이 통일) */
+function safeEqual(a: string, b: string): boolean {
+  const ha = createHash('sha256').update(a).digest();
+  const hb = createHash('sha256').update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
+
+/** IP당 15분에 5회까지 로그인 시도 허용 */
+const LOGIN_LIMIT = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
 export async function POST(req: Request) {
+  const ip = getClientIp(req) ?? 'unknown';
+  if (!rateLimit(`admin-login:${ip}`, LOGIN_LIMIT, LOGIN_WINDOW_MS)) {
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -24,7 +42,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'not_configured' }, { status: 500 });
   }
 
-  if (password !== adminPassword) {
+  if (!safeEqual(password, adminPassword)) {
     return NextResponse.json({ error: 'invalid_password' }, { status: 401 });
   }
 
