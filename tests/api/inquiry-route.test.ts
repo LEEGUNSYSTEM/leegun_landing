@@ -6,13 +6,25 @@ vi.mock('@/lib/email', () => ({
 vi.mock('@/lib/firebase-admin', () => ({
   getDb: vi.fn(() => ({
     collection: vi.fn(() => ({
-      add: vi.fn().mockResolvedValue({ id: 'doc1' }),
+      add: vi.fn().mockResolvedValue({ id: 'doc1', update: vi.fn() }),
     })),
   })),
 }));
 vi.mock('firebase-admin/firestore', () => ({
   FieldValue: { serverTimestamp: () => 'TIMESTAMP' },
 }));
+// after()는 실제 요청 스코프가 필요하므로, 테스트에선 즉시 실행으로 대체
+vi.mock('next/server', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('next/server')>();
+  return {
+    ...actual,
+    after: (fn: () => unknown) => {
+      void Promise.resolve()
+        .then(fn)
+        .catch(() => {});
+    },
+  };
+});
 
 import { POST } from '@/app/api/inquiry/route';
 import { sendInquiryEmail } from '@/lib/email';
@@ -28,10 +40,16 @@ const validPayload = {
   privacy: true,
 };
 
-function makeReq(body: unknown) {
+// 테스트마다 다른 IP를 부여해 프로세스 전역 rate limiter 간섭을 피한다
+let ipSeq = 0;
+function makeReq(body: unknown, ip?: string) {
+  ipSeq += 1;
   return new Request('http://localhost/api/inquiry', {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      'x-forwarded-for': ip ?? `10.0.0.${ipSeq}`,
+    },
     body: JSON.stringify(body),
   });
 }
@@ -42,11 +60,12 @@ beforeEach(() => {
 });
 
 describe('POST /api/inquiry', () => {
-  it('returns 200 on valid input and sends email', async () => {
+  it('returns 200 on valid input, saves to DB, and sends email in background', async () => {
     (sendInquiryEmail as any).mockResolvedValueOnce(undefined);
     const res = await POST(makeReq(validPayload));
     expect(res.status).toBe(200);
-    expect(sendInquiryEmail).toHaveBeenCalledOnce();
+    expect(getDb).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(sendInquiryEmail).toHaveBeenCalledOnce());
   });
 
   it('returns 400 on invalid input', async () => {
@@ -61,19 +80,19 @@ describe('POST /api/inquiry', () => {
     expect(sendInquiryEmail).not.toHaveBeenCalled();
   });
 
-  it('returns 500 when email send fails', async () => {
-    (sendInquiryEmail as any).mockRejectedValueOnce(new Error('smtp down'));
+  it('returns 500 when DB save fails (DB-first policy)', async () => {
+    (getDb as any).mockReturnValueOnce({
+      collection: () => ({ add: () => Promise.reject(new Error('db down')) }),
+    });
     const res = await POST(makeReq(validPayload));
     expect(res.status).toBe(500);
   });
 
-  it('still returns 200 when DB save fails but email succeeds', async () => {
-    (getDb as any).mockReturnValueOnce({
-      collection: () => ({ add: () => Promise.reject(new Error('db down')) }),
-    });
-    (sendInquiryEmail as any).mockResolvedValueOnce(undefined);
+  it('returns 500 when DB is disabled and email send fails', async () => {
+    process.env.ENABLE_DB_SAVE = 'false';
+    (sendInquiryEmail as any).mockRejectedValueOnce(new Error('smtp down'));
     const res = await POST(makeReq(validPayload));
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(500);
   });
 
   it('skips DB save entirely when ENABLE_DB_SAVE=false', async () => {
@@ -82,5 +101,15 @@ describe('POST /api/inquiry', () => {
     const res = await POST(makeReq(validPayload));
     expect(res.status).toBe(200);
     expect(getDb).not.toHaveBeenCalled();
+  });
+
+  it('returns 429 after exceeding the per-IP rate limit', async () => {
+    (sendInquiryEmail as any).mockResolvedValue(undefined);
+    const ip = '203.0.113.99';
+    let last: Response | null = null;
+    for (let i = 0; i < 6; i += 1) {
+      last = await POST(makeReq(validPayload, ip));
+    }
+    expect(last?.status).toBe(429);
   });
 });

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MobileNav } from './MobileNav';
 import { NavDropdown, type DropdownItem } from './NavDropdown';
+import { CATEGORIES } from '@/data/products';
 
 const ABOUT_ITEMS: DropdownItem[] = [
   { href: '/about/company', label: '회사 소개' },
@@ -12,13 +13,11 @@ const ABOUT_ITEMS: DropdownItem[] = [
   { href: '/about/location', label: '오시는 길' },
 ];
 
-const PRODUCT_ITEMS: DropdownItem[] = [
-  { href: '/products/horizontal', label: '밴드실러 (수평형)' },
-  { href: '/products/vertical', label: '밴드실러 (수직형)' },
-  { href: '/products/heavy', label: '밴드실러 (중포장형)' },
-  { href: '/products/vacuum', label: '진공 포장' },
-  { href: '/products/etc', label: '기타' },
-];
+// 제품 메뉴는 src/data/products.ts 에서 파생 — 카테고리 추가 시 자동 반영
+const PRODUCT_ITEMS: DropdownItem[] = CATEGORIES.map((c) => ({
+  href: `/products/${c.slug}`,
+  label: c.navLabel,
+}));
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);

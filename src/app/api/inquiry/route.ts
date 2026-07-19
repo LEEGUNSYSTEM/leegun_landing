@@ -4,8 +4,13 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { inquirySchema, type InquiryInput } from '@/lib/inquiry-schema';
 import { sendInquiryEmail } from '@/lib/email';
 import { getDb } from '@/lib/firebase-admin';
+import { getClientIp, rateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
+
+/** IP당 10분에 5건까지 문의 접수 허용 (DB 쓰기·메일 폭주 방지) */
+const INQUIRY_LIMIT = 5;
+const INQUIRY_WINDOW_MS = 10 * 60 * 1000;
 
 function hashIp(ip: string | null): string | null {
   if (!ip) return null;
@@ -14,10 +19,7 @@ function hashIp(ip: string | null): string | null {
 
 async function saveInquiry(data: InquiryInput, req: Request) {
   const db = getDb();
-  const ip =
-    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    req.headers.get('x-real-ip') ||
-    null;
+  const ip = getClientIp(req);
   return db.collection('inquiries').add({
     company: data.company,
     contactName: data.contactName,
@@ -34,6 +36,11 @@ async function saveInquiry(data: InquiryInput, req: Request) {
 }
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req) ?? 'unknown';
+  if (!rateLimit(`inquiry:${ip}`, INQUIRY_LIMIT, INQUIRY_WINDOW_MS)) {
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await req.json();

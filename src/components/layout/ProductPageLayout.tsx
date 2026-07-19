@@ -47,17 +47,6 @@ export function ProductPageLayout({ data }: Props) {
         </section>
       )}
 
-      {data.globalNote && data.globalNote.length > 0 && (
-        <section className="container product-global">
-          <h2 className="product-section-heading">GLOBAL OPTIONS</h2>
-          <ul className="product-global__list">
-            {data.globalNote.map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       <section className="container">
         <InlineCTA modelCode={firstModelCode} />
       </section>
