@@ -44,6 +44,8 @@ export interface CategoryContent {
   models: ProductModel[];
   options: ProductOption[];
   specs?: SpecTable;
+  /** SPECIFICATIONS 하단에 노출할 협력 브랜드 로고 */
+  specsBrand?: { src: string; alt: string; note?: string };
 }
 
 // 카테고리별 콘텐츠 ---------------------------------------------------------
@@ -317,6 +319,7 @@ const vacuum: CategoryContent = {
       { model: 'M-430', values: { cycle: '3~4', chamber: '430 X 1100 X 80',  sealImprint: '10 X 1000',       sealDistance: 'X',   power: '3PH, 220/380V, 5.5kW',   pump: '100~200m³/h', dimension: 'W1750 X L1550 X H1200' } },
     ],
   },
+  specsBrand: { src: '/buschLogo.png', alt: 'BUSCH Vacuum Solutions' },
 };
 
 const etc: CategoryContent = {
