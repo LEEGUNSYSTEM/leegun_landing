@@ -44,6 +44,8 @@ export interface CategoryContent {
   models: ProductModel[];
   options: ProductOption[];
   specs?: SpecTable;
+  /** SPECIFICATIONS 하단에 노출할 협력 브랜드 로고 */
+  specsBrand?: { src: string; alt: string; note?: string };
 }
 
 // 카테고리별 콘텐츠 ---------------------------------------------------------
@@ -314,10 +316,10 @@ const vacuum: CategoryContent = {
     rows: [
       { model: 'M-22',  values: { cycle: '2~3', chamber: '750 X 680 X 110',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: 'W820 X L1740 X H1030' } },
       { model: 'M-33',  values: { cycle: '2~3', chamber: '750 X 680 X 180',  sealImprint: '2 X (10 x 650)', sealDistance: '560', power: '3PH, 220/380V, 4.5kW', pump: '100~200m³/h', dimension: 'W820 X L1740 X H1030' } },
-      { model: 'M-430', values: { cycle: '3~4', chamber: '430 X 1100 X 80',  sealImprint: '10 X 1000',       sealDistance: 'X',   power: '3PH, 220/380V, 5.5kW',   pump: '100~200m³/h', dimension: 'W1750 X D1550 X H1200' } },
+      { model: 'M-430', values: { cycle: '3~4', chamber: '430 X 1100 X 80',  sealImprint: '10 X 1000',       sealDistance: 'X',   power: '3PH, 220/380V, 5.5kW',   pump: '100~200m³/h', dimension: 'W1750 X L1550 X H1200' } },
     ],
-    footnote: 'M-22 / M-33 외형치수는 추후 보강 예정',
   },
+  specsBrand: { src: '/buschLogo.png', alt: 'BUSCH Vacuum Solutions' },
 };
 
 const etc: CategoryContent = {

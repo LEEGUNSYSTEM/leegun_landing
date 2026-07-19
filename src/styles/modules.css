@@ -68,6 +68,17 @@
   margin-top: 10px; padding-left: 4px;
 }
 
+.product-specs__brand {
+  display: flex; justify-content: flex-start; align-items: center; gap: 12px;
+  margin-top: 18px; padding-left: 4px;
+}
+.product-specs__brand-note {
+  font-size: 0.78rem; color: var(--graphite);
+}
+.product-specs__brand-logo {
+  height: 48px; width: auto;
+}
+
 /* === PageHero === */
 .page-hero {
   padding: 120px 0 72px;

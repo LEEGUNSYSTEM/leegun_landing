@@ -16,7 +16,7 @@ export function Footer() {
             />
             <strong>“PURSUIT OF PERFECT PACKAGING”</strong>
             <p className="footer-meta">
-              (주)이건시스템 · 인천광역시 동구 방축로37번길 45
+              (주)이건시스템 · 인천광역시 제물포구 방축로37번길 45
               <br />
               Tel. (032) 584-9904 · Fax. (032) 584-9905 · E-mail leegunhq@gmail.com · www.leegun.co.kr
             </p>

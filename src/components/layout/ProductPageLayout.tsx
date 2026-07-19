@@ -1,8 +1,9 @@
-import { PageHero } from '@/components/sections/PageHero';
-import { ProductModelSection } from '@/components/sections/ProductModelSection';
-import { SpecTable } from '@/components/ui/SpecTable';
-import { InlineCTA } from '@/components/ui/InlineCTA';
-import type { CategoryContent } from '@/data/products';
+import Image from "next/image";
+import { PageHero } from "@/components/sections/PageHero";
+import { ProductModelSection } from "@/components/sections/ProductModelSection";
+import { SpecTable } from "@/components/ui/SpecTable";
+import { InlineCTA } from "@/components/ui/InlineCTA";
+import type { CategoryContent } from "@/data/products";
 
 interface Props {
   data: CategoryContent;
@@ -29,6 +30,22 @@ export function ProductPageLayout({ data }: Props) {
         <section className="container product-specs">
           <h2 className="product-section-heading">SPECIFICATIONS</h2>
           <SpecTable data={data.specs} />
+          {data.specsBrand && (
+            <div className="product-specs__brand">
+              {data.specsBrand.note && (
+                <span className="product-specs__brand-note">
+                  {data.specsBrand.note}
+                </span>
+              )}
+              <Image
+                src={data.specsBrand.src}
+                alt={data.specsBrand.alt}
+                width={164}
+                height={53}
+                className="product-specs__brand-logo"
+              />
+            </div>
+          )}
         </section>
       )}
 
