@@ -22,6 +22,7 @@ import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { MobileStickyCTA } from '@/components/layout/MobileStickyCTA';
 import { ConditionalChrome } from '@/components/layout/ConditionalChrome';
+import { NoticePopup } from '@/components/ui/NoticePopup';
 
 export const metadata: Metadata = {
   title: '이건시스템 | Band Sealer 전문 제조기업',
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <>
               <MobileStickyCTA />
               <BackToTop />
+              <NoticePopup />
             </>
           }
         >
