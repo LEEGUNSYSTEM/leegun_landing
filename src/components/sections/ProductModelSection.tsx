@@ -28,9 +28,6 @@ export function ProductModelSection({ model, index }: Props) {
   return (
     <article className="product-model" id={`model-${model.code.toLowerCase()}`}>
       <div className="product-model__head">
-        <span className="product-model__index" aria-hidden="true">
-          MODEL · {String(index).padStart(2, '0')}
-        </span>
         <h2 className="product-model__code">{model.code}</h2>
         <p className="product-model__name">{model.name}</p>
       </div>

@@ -11,15 +11,13 @@ export function Hero() {
         <div className="hero-text">
           <HeroReveal order={0}>
             <div className="hero-meta">
-              <span>Leegun System</span>
-              <span className="dot" />
-              <span className="hero-meta__tag">PACKAGING MACHINE MANUFACTURER / SINCE 1996</span>
+              <span>포장 기계 전문 제조기업 · 1996년 설립</span>
             </div>
           </HeroReveal>
           <HeroReveal order={1}>
             <h1 className="hero-title">
-              어떠한 열가소성 필름도{' '}
-              <span className="accent">완벽하게 밀봉</span>하는<br />
+              어떠한 열가소성 필름도<br />
+              <span className="accent">완벽하게 밀봉</span>하는{' '}
               정밀 포장 기계
             </h1>
           </HeroReveal>

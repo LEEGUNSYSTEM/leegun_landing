@@ -12,12 +12,9 @@
   border-radius: var(--r-xl);
   padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 40px);
   box-shadow: var(--shadow-soft);
-  display: grid;
-  grid-template-columns: clamp(72px, 9vw, 120px) 1fr;
-  grid-template-rows: auto auto;
-  column-gap: clamp(20px, 3vw, 40px);
-  row-gap: var(--space-sm);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 .about-card:hover {
@@ -25,21 +22,8 @@
   box-shadow: 0 6px 18px rgba(26,26,26,0.10);
 }
 
-.about-index {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--primary);
-  margin: 0;
-  line-height: 1;
-}
 .about-icon { display: none; }
 .about-card h3 {
-  grid-column: 2;
-  grid-row: 1;
   font-family: var(--font-display);
   font-size: var(--fs-display-sm);
   font-weight: 700;
@@ -49,8 +33,6 @@
   margin: 0;
 }
 .about-card p {
-  grid-column: 2;
-  grid-row: 2;
   font-size: var(--fs-body-md);
   color: var(--charcoal);
   line-height: 1.75;
@@ -58,16 +40,6 @@
   max-width: 72ch;
 }
 
-@media (max-width: 540px) {
-  .about-card {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    row-gap: var(--space-md);
-  }
-  .about-index { grid-column: 1; grid-row: 1; }
-  .about-card h3 { grid-column: 1; grid-row: 2; }
-  .about-card p { grid-column: 1; grid-row: 3; }
-}
 
 /* ============================================================
    PRODUCTS — cloud band, pill tabs, soft-lift catalog cards
@@ -509,18 +481,6 @@
   padding: var(--space-section) 0;
   position: relative;
   overflow: hidden;
-}
-.trust-section::before {
-  /* echoing conveyor strip on top */
-  content: '';
-  position: absolute;
-  left: 0; right: 0; top: 0;
-  height: 6px;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--primary) 0 14px,
-    transparent 14px 22px
-  );
 }
 
 .trust-section .container {

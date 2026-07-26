@@ -7,9 +7,9 @@ interface Slide {
 }
 
 const SLIDES: Slide[] = [
-  { src: '/mainimage3.webp', alt: '이건시스템 밴드씰러 생산 라인', label: 'Band Sealer Line' },
-  { src: '/company.webp',    alt: '이건시스템 본사 전경',          label: 'Headquarters' },
-  { src: '/mainimage4.webp', alt: '이건시스템 포장 기계 작업 현장', label: 'Production Floor' },
+  { src: '/mainimage3.webp', alt: '이건시스템 밴드씰러 생산 라인', label: '밴드씰러 생산 라인' },
+  { src: '/company.webp',    alt: '이건시스템 본사 전경',          label: '본사 전경' },
+  { src: '/mainimage4.webp', alt: '이건시스템 포장 기계 작업 현장', label: '작업 현장' },
 ];
 
 interface Props {
@@ -44,7 +44,6 @@ export function HeroSlideshow({ variant = 'frame' }: Props) {
               className="hero-slide__img"
             />
             <figcaption className="hero-slide__label">
-              <span className="hero-slide__index">{String(i + 1).padStart(2, '0')}</span>
               <span className="hero-slide__name">{slide.label}</span>
             </figcaption>
           </figure>

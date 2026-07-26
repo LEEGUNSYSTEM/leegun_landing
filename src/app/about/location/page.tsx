@@ -11,7 +11,7 @@ export default function LocationPage() {
   return (
     <>
       <PageHero
-        eyebrow="About · Location"
+        eyebrow="기업 소개"
         title="오시는 길"
         description="문의·방문 전 연락 주시면 더 빠르게 응대해 드립니다."
       />

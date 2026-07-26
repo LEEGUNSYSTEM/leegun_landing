@@ -58,8 +58,8 @@
   --paper-2:        var(--cloud);
 
   /* --- Typography --- */
-  /* 폰트 패밀리는 next/font(레이아웃)가 --font-manrope / --font-plex-kr 로 주입 */
-  --font-sans: var(--font-manrope, 'Manrope'), var(--font-plex-kr, 'IBM Plex Sans KR'), -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Pretendard Variable — layout.tsx에서 pretendard 패키지 CSS를 임포트한다 */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-display: var(--font-sans);
   --font-mono: var(--font-sans);   /* HP runs one family; tracking does the lifting */
 

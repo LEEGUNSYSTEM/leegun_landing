@@ -11,7 +11,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        eyebrow="About · Projects"
+        eyebrow="기업 소개"
         title="주요 거래처"
         description="식품·농축산·화학 등 전 산업군의 선도 기업들이 이건시스템의 밴드씰러와 함께하고 있습니다."
       />

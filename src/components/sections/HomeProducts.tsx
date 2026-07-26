@@ -19,7 +19,7 @@ export function HomeProducts() {
     <section className="section home-products">
       <div className="container">
         <SectionHeader
-          tag="01 / Product Lineup"
+          tag="제품 라인업"
           title={<>현장에 맞는 밴드씰러를<br />직접 설계·제작합니다</>}
           description="모든 모델은 주문 후 생산이 진행되며, 고객사의 포장 환경과 요구사항에 맞춰 제작됩니다."
         />

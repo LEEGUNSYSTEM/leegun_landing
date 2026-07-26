@@ -21,7 +21,7 @@
   gap: 6px;
 }
 .product-image__placeholder-code {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--primary-deep);
@@ -106,14 +106,14 @@
   .page-hero__visual { order: -1; max-width: 360px; margin: 0 auto; }
 }
 .page-hero__eyebrow {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.78rem; font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.06em;
   color: var(--primary);
   text-transform: uppercase;
 }
 .page-hero__title {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.25;
@@ -140,7 +140,7 @@
   margin: 48px 0;
 }
 .inline-cta__title {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.25rem; font-weight: 700;
   line-height: 1.4;
   color: var(--primary-deep);
@@ -171,7 +171,7 @@
 .mobile-sticky-cta__quote {
   flex: 1; display: flex; align-items: center; justify-content: center;
   gap: 6px;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: none;

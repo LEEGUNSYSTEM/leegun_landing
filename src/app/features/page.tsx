@@ -18,7 +18,7 @@ export default function FeaturesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Engineering"
+        eyebrow="핵심 기술"
         title={<>밀봉 품질을 결정하는<br />다섯 가지 설계 원칙</>}
         description="수십 년간 현장에서 축적된 기술이 한 대의 밴드씰러에 들어갑니다. 가격이 아닌 총 운용 비용으로 비교하세요."
       />

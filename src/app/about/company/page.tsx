@@ -11,7 +11,7 @@ export default function CompanyPage() {
   return (
     <>
       <PageHero
-        eyebrow="About · Company"
+        eyebrow="기업 소개"
         title={<>제조사가 직접<br />책임지는 포장 라인</>}
         description={`㈜이건시스템(Leegun System Co., Ltd.)은 밴드실러 및 진공 포장기계를 자체 설계·제조하는 포장 기계 전문 기업입니다.
 
@@ -30,7 +30,7 @@ export default function CompanyPage() {
               className="company-hero-figure__img"
             />
             <figcaption className="company-hero-figure__caption">
-              Leegun System · Headquarters
+              이건시스템 본사 전경
             </figcaption>
           </figure>
         }
@@ -40,7 +40,6 @@ export default function CompanyPage() {
         <div className="about-grid">
           {COMPANY_PILLARS.map((c, i) => (
             <article key={c.title} className="about-card">
-              <div className="about-index">{String(i + 1).padStart(2, '0')}</div>
               <h3>{c.title}</h3>
               <p>{c.desc}</p>
             </article>

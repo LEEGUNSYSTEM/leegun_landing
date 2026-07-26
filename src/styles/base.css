@@ -51,29 +51,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .section-header > .section-desc  { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-left: 0; }
 
 .section-tag {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
   font-family: var(--font-sans);
   font-size: var(--fs-caption-md);
   font-weight: 600;
-  letter-spacing: var(--track-button);
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--primary);
   margin-bottom: 0;
-}
-.section-tag::before {
-  /* Mini conveyor — three short blue rectangles standing in for rollers */
-  content: '';
-  display: inline-block;
-  width: 32px;
-  height: 4px;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--primary) 0 6px,
-    transparent 6px 10px
-  );
 }
 
 .section-title {
@@ -109,17 +94,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* === Conveyor-line motif === */
 /* Architectural strip echoing band-sealer conveyors. Used full-bleed below hero. */
-.conveyor-line {
-  width: 100%;
-  height: 6px;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--primary) 0 14px,
-    transparent 14px 22px
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
 
 /* === Buttons (HP system: 4px radius — tracking/case neutralised for Korean labels) === */
 .btn {

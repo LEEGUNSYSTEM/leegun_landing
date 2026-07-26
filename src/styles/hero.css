@@ -12,20 +12,6 @@
   overflow: hidden;
   isolation: isolate;
 }
-.hero-section::after {
-  /* Architectural conveyor strip at the base of the hero, full-bleed */
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 6px;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--electric) 0 14px,
-    transparent 14px 22px
-  );
-  opacity: 0.72;
-  z-index: 2;
-}
 
 .hero-content {
   position: relative;
@@ -49,15 +35,9 @@
   font-family: var(--font-sans);
   font-size: var(--fs-caption-md);
   font-weight: 600;
-  letter-spacing: var(--track-button);
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: rgba(255,255,255,0.65);
   margin: 0;
-}
-.hero-meta .dot {
-  width: 6px; height: 6px;
-  background: var(--primary);
-  border-radius: 50%;
 }
 .hero-badge {
   display: inline-flex;

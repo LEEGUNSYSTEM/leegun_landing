@@ -1,22 +1,7 @@
 import type { Metadata } from 'next';
-import { Manrope, IBM_Plex_Sans_KR } from 'next/font/google';
+// Pretendard Variable — 동적 서브셋 셀프호스팅 (국문·라틴 단일 패밀리)
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
-
-// next/font 셀프호스팅 — 외부 폰트 CSS 요청(렌더 블로킹) 제거
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-const plexSansKr = IBM_Plex_Sans_KR({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-plex-kr',
-  display: 'swap',
-  preload: false, // 한글 서브셋은 unicode-range 분할 로드에 맡긴다
-});
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
@@ -46,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${manrope.variable} ${plexSansKr.variable}`}>
+    <html lang="ko">
       <body>
         <ConditionalChrome
           header={<Header />}

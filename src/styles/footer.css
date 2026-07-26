@@ -7,17 +7,6 @@
   padding: 64px 0 32px;
   position: relative;
 }
-.site-footer::before {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; top: 0;
-  height: 6px;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--primary) 0 14px,
-    transparent 14px 22px
-  );
-}
 
 .footer-inner {
   display: grid;

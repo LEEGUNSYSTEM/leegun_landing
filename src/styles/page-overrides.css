@@ -19,15 +19,8 @@
   padding: 48px 0;
 }
 .product-model__head { margin-bottom: 24px; }
-.product-model__index {
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.74rem; font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--primary);
-  text-transform: uppercase;
-}
 .product-model__code {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 800;
   color: var(--ink);
@@ -60,7 +53,7 @@
   background: var(--primary);
 }
 .product-model__subhead {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.92rem; font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -125,7 +118,7 @@
 /* === Product page === */
 .product-models { padding-block: 24px 0; }
 .product-section-heading {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -147,7 +140,7 @@
   font-size: 0.96rem;
 }
 .product-options__code {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   color: var(--primary);
   letter-spacing: 0.05em;
@@ -200,7 +193,7 @@
   align-items: start;
 }
 .location-info__heading {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.6rem; font-weight: 800;
   color: var(--ink); margin: 0 0 4px;
 }
@@ -213,7 +206,7 @@
   row-gap: 12px; column-gap: 16px;
 }
 .location-info__list dt {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem; font-weight: 700;
   color: var(--ink-soft); letter-spacing: 0.05em;
 }

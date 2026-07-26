@@ -16,7 +16,7 @@ export function HomeApplications() {
     <section className="section home-apps">
       <div className="container">
         <SectionHeader
-          tag="02 / Applications"
+          tag="적용 분야"
           title={<>식품부터 산업재까지,<br />폭넓은 현장에서</>}
           description="다양한 산업 분야의 포장 라인에서 이건시스템 기계가 사용되고 있습니다."
         />

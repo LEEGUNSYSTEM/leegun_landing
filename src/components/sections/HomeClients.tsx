@@ -14,7 +14,7 @@ export function HomeClients() {
     <section className="section home-clients">
       <div className="container">
         <SectionHeader
-          tag="03 / Trusted By"
+          tag="주요 고객사"
           title={<>1996년부터 쌓아 온<br />거래처의 신뢰</>}
         />
         <div className="clients-stats">
