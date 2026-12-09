@@ -382,7 +382,7 @@ const heavy: CategoryContent = {
         "컨베이어 독립 구동 방식",
         "별도 장치 추가 시 속도 조절 가능",
         "10kg~20kg 제품 포장에 적합",
-        "컨베이어 길이 : 3.5m(표준), 5m(선택)",
+        "컨베이어 길이 : 3.05m(표준), 5m(선택)",
       ],
     },
     {
@@ -408,7 +408,7 @@ const heavy: CategoryContent = {
       label: "날인기",
       description: "Lot No. 인쇄 기능 내장 (선택: 고체잉크 타입 or 압인식)",
     },
-    { code: "CONV-3.5M", label: "컨베이어 길이", description: "3.5M (표준)" },
+    { code: "CONV-3.05M", label: "컨베이어 길이", description: "3.05M (표준)" },
     { code: "CONV-5M", label: "컨베이어 길이", description: "5M (선택)" },
     {
       code: "SUS",
@@ -594,10 +594,10 @@ const etc: CategoryContent = {
       category: "etc",
       dropdownLabel: "컨베이어",
       representativeImageCode: "CONVEYOR",
-      imageCaption: "컨베이어 3.5M 적용 이미지",
+      imageCaption: "컨베이어 3.05M 적용 이미지",
       features: [
         "포장 라인 구성에 맞춰 선택 가능",
-        "길이 선택: 3.5M (표준) / 5M (선택)",
+        "길이 선택: 3.05M (표준) / 5M (선택)",
       ],
     },
   ],
@@ -607,7 +607,7 @@ const etc: CategoryContent = {
       label: "속도 조절",
       description: "컨베이어 속도 가변 옵션",
     },
-    { code: "L", label: "길이 선택", description: "3.5M (표준), 5M (선택)" },
+    { code: "L", label: "길이 선택", description: "3.05M (표준), 5M (선택)" },
   ],
 };
 
